@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wear The Banner — Custom Uniforms & Apparel</title>
+<meta name="description" content="Wear The Banner — custom football uniforms, varsity jackets, flag football, sublimated sportswear. Free design, fast turnaround.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0F52FF;
+  --blue-dk:#0A3DD4;
+  --blue-pale:#EEF2FF;
+  --red:#E8190D;
+  --black:#0A0A0A;
+  --ink:#111;
+  --body:#555;
+  --muted:#888;
+  --border:#E5E5E5;
+  --bg:#fff;
+  --bg2:#F6F7F9;
+  --ff:'Barlow Condensed',sans-serif;
+  --fb:'Barlow',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--ink);font-family:var(--fb);overflow-x:hidden;}
+img{display:block;}
+a{text-decoration:none;}
+
+/* ── TOP BAR ── */
+.top-bar{
+  background:var(--blue);
+  padding:9px 0;
+  text-align:center;
+  font-family:var(--ff);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  color:#fff;
+}
+.top-bar span{opacity:.75;margin:0 16px;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+.nav-main{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:64px;
+}
+.nav-logo{
+  font-family:var(--ff);font-size:26px;font-weight:900;
+  letter-spacing:3px;text-transform:uppercase;color:var(--ink);
+}
+.nav-logo span{color:var(--blue);}
+
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.nav-phone{
+  font-family:var(--ff);font-size:14px;font-weight:700;
+  letter-spacing:1px;color:var(--ink);
+}
+.nav-studio{
+  font-family:var(--ff);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);background:var(--blue-pale);
+  border:1.5px solid var(--blue);
+  padding:9px 20px;transition:all .2s;display:flex;align-items:center;gap:7px;
+}
+.nav-studio:hover{background:var(--blue);color:#fff;}
+.nav-studio .ai-spark{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:spark 2s infinite;}
+.nav-studio:hover .ai-spark{background:#fff;}
+@keyframes spark{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.nav-quote{
+  font-family:var(--ff);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;background:var(--blue);
+  padding:10px 22px;transition:background .2s;
+}
+.nav-quote:hover{background:var(--blue-dk);}
+
+/* Sport nav strip */
+.sport-nav{
+  background:var(--black);
+  padding:0 5vw;
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.sport-nav::-webkit-scrollbar{display:none;}
+.sport-link{
+  font-family:var(--ff);font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  padding:14px 20px;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+  transition:all .2s;
+}
+.sport-link:hover{color:#fff;border-bottom-color:var(--blue);}
+.sport-link.active{color:#fff;border-bottom-color:var(--blue);}
+
+/* ── HERO ── */
+.hero{
+  background:var(--black);
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:540px;
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:60px 5vw 60px 8vw;
+}
+.hero-tag{
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--blue);background:rgba(15,82,255,.15);
+  display:inline-block;padding:6px 14px;margin-bottom:20px;
+}
+.hero-title{
+  font-family:var(--ff);font-size:clamp(52px,5.5vw,80px);
+  font-weight:900;line-height:.93;letter-spacing:1px;
+  text-transform:uppercase;color:#fff;margin-bottom:16px;
+}
+.hero-title .hl{color:var(--blue);}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,.55);
+  line-height:1.7;max-width:380px;margin-bottom:32px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-blue{
+  font-family:var(--ff);font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;background:var(--blue);
+  padding:14px 30px;transition:background .2s;display:inline-block;
+}
+.btn-blue:hover{background:var(--blue-dk);}
+.btn-wht{
+  font-family:var(--ff);font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;background:transparent;
+  padding:13px 30px;border:1.5px solid rgba(255,255,255,.3);
+  display:inline-block;transition:border-color .2s;
+}
+.btn-wht:hover{border-color:#fff;}
+
+.hero-right{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3px;background:rgba(255,255,255,.04);
+  padding:3px;
+}
+.hero-card{
+  background:var(--bg2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 10px;gap:10px;
+  overflow:hidden;position:relative;
+  min-height:180px;
+}
+.hero-card img{
+  width:100%;height:200px;object-fit:cover;
+  transition:transform .4s;
+}
+.hero-card:hover img{transform:scale(1.05);}
+.hero-card-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(10,10,10,.7);
+  font-family:var(--ff);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;padding:8px 12px;
+}
+
+/* ── TRUST BAR ── */
+.trust-bar{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.trust-item{
+  display:flex;align-items:center;gap:14px;
+  padding:20px 28px;
+  border-right:1px solid var(--border);
+}
+.trust-item:last-child{border-right:none;}
+.trust-icon{
+  font-size:26px;flex-shrink:0;
+  width:44px;height:44px;
+  background:var(--blue-pale);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:4px;
+}
+.trust-title{
+  font-family:var(--ff);font-size:15px;font-weight:800;
+  letter-spacing:.5px;color:var(--ink);line-height:1.1;
+}
+.trust-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ── SECTIONS ── */
+section{padding:72px 8vw;}
+
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:36px;
+}
+.sec-label{
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;color:var(--blue);
+  margin-bottom:6px;display:block;
+}
+.sec-title{
+  font-family:var(--ff);font-size:clamp(28px,3.5vw,42px);
+  font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink);line-height:1;
+}
+.sec-link{
+  font-family:var(--ff);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);display:flex;align-items:center;gap:6px;
+  transition:gap .2s;
+}
+.sec-link:hover{gap:12px;}
+.sec-link::after{content:'→';}
+
+/* ── SPORT CATEGORIES ── */
+#sports{background:#fff;padding:60px 8vw;}
+
+.sports-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+}
+.sport-card{
+  background:var(--bg2);
+  border:1.5px solid var(--border);
+  border-radius:6px;
+  padding:28px 12px 20px;
+  text-align:center;
+  transition:all .2s;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.sport-card:hover{
+  border-color:var(--blue);
+  background:var(--blue-pale);
+  transform:translateY(-3px);
+}
+.sport-icon{font-size:32px;line-height:1;}
+.sport-name{
+  font-family:var(--ff);font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;color:var(--ink);
+}
+.sport-card:hover .sport-name{color:var(--blue);}
+
+/* ── PRODUCT CATALOG ── */
+#catalog{background:var(--bg2);padding:72px 8vw;}
+
+.catalog-filters{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;
+}
+.filter-btn{
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);background:#fff;
+  border:1.5px solid var(--border);
+  padding:8px 18px;cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover,.filter-btn.active{
+  color:var(--blue);border-color:var(--blue);
+  background:var(--blue-pale);
+}
+
+.catalog-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.product-card{
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  transition:box-shadow .2s,transform .2s;
+  cursor:pointer;
+}
+.product-card:hover{
+  box-shadow:0 8px 32px rgba(15,82,255,.1);
+  transform:translateY(-4px);
+}
+.pc-img{
+  height:220px;
+  background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.product-card:hover .pc-img img{transform:scale(1.06);}
+
+/* Placeholder uniform silhouette */
+.uni-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;
+  background:linear-gradient(145deg, #F0F3FF 0%, #E8EEFF 100%);
+}
+.uni-svg{width:120px;opacity:.3;}
+.pc-badge{
+  position:absolute;top:10px;left:10px;
+  font-family:var(--ff);font-size:10px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#fff;background:var(--blue);padding:4px 10px;
+}
+.pc-badge.new{background:var(--red);}
+.pc-info{padding:16px;}
+.pc-name{
+  font-family:var(--ff);font-size:17px;font-weight:800;
+  letter-spacing:.5px;color:var(--ink);margin-bottom:4px;
+}
+.pc-sub{font-size:13px;color:var(--muted);margin-bottom:12px;}
+.pc-swatches{display:flex;gap:5px;margin-bottom:14px;}
+.swatch{
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid #fff;outline:1px solid var(--border);
+  cursor:pointer;transition:outline-color .15s;
+}
+.swatch:hover{outline-color:var(--blue);}
+.pc-actions{
+  display:flex;gap:8px;
+}
+.pc-btn{
+  flex:1;font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:9px 0;text-align:center;
+  transition:all .2s;cursor:pointer;border:none;
+}
+.pc-btn.primary{color:#fff;background:var(--blue);}
+.pc-btn.primary:hover{background:var(--blue-dk);}
+.pc-btn.ghost{color:var(--ink);background:#fff;border:1.5px solid var(--border);}
+.pc-btn.ghost:hover{border-color:var(--ink);}
+
+/* ── GALLERY REAL PHOTOS ── */
+#gallery{background:#fff;padding:0;}
+
+.gallery-header{
+  padding:72px 8vw 40px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:1px solid var(--border);
+}
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:280px;
+  gap:3px;background:var(--border);
+}
+.pg{overflow:hidden;position:relative;}
+.pg.span2{grid-column:span 2;grid-row:span 2;}
+.pg img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.92);
+  transition:filter .3s,transform .45s;
+}
+.pg:hover img{filter:brightness(1);transform:scale(1.05);}
+.pg-tag{
+  position:absolute;bottom:14px;left:14px;
+  background:#fff;
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;color:var(--ink);
+  padding:6px 12px;border-left:3px solid var(--blue);
+}
+
+/* ── HOW IT WORKS ── */
+#how{background:var(--black);padding:80px 8vw;}
+
+.how-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:52px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.how-step{
+  padding:44px 32px;
+  border-right:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.how-step:last-child{border-right:none;}
+.how-num{
+  font-family:var(--ff);font-size:72px;font-weight:900;
+  color:rgba(15,82,255,.2);line-height:1;
+  margin-bottom:16px;display:block;
+}
+.how-title{
+  font-family:var(--ff);font-size:20px;font-weight:800;
+  letter-spacing:.5px;text-transform:uppercase;
+  color:#fff;margin-bottom:10px;
+}
+.how-desc{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;}
+
+/* ── DESIGN PREVIEW TOOL ── */
+#mockup{background:var(--bg2);border-top:1px solid var(--border);}
+
+.tool-layout{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start;}
+.tool-panel{
+  background:#fff;border:1.5px solid var(--border);
+  padding:24px;position:sticky;top:80px;
+}
+.panel-title{
+  font-family:var(--ff);font-size:16px;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;
+}
+.panel-title .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:block;}
+
+.f-row{margin-bottom:16px;}
+.f-lbl{
+  font-family:var(--ff);font-size:10px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:6px;
+}
+select,input[type="text"]{
+  width:100%;background:#fff;
+  border:1.5px solid var(--border);border-radius:0;
+  color:var(--ink);font-family:var(--ff);font-size:14px;
+  letter-spacing:1px;padding:10px 12px;
+  appearance:none;transition:border-color .2s;
+}
+select:focus,input[type="text"]:focus{outline:none;border-color:var(--blue);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.three-col{display:grid;grid-template-columns:2fr 1fr;gap:10px;}
+
+.color-pair{display:flex;gap:8px;align-items:center;}
+input[type="color"]{
+  width:42px;height:40px;padding:2px;
+  border:1.5px solid var(--border);cursor:pointer;
+  background:#fff;border-radius:0;
+}
+
+.upload-box{
+  border:1.5px dashed var(--border);
+  padding:20px;text-align:center;
+  cursor:pointer;transition:all .2s;
+  position:relative;background:#fff;
+}
+.upload-box:hover,.upload-box.over{
+  border-color:var(--blue);background:var(--blue-pale);
+}
+.upload-box input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;}
+.ub-icon{font-size:24px;color:var(--blue);margin-bottom:6px;display:block;}
+.ub-label{font-family:var(--ff);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);}
+.ub-hint{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.quote-btn{
+  width:100%;font-family:var(--ff);font-size:14px;font-weight:900;
+  letter-spacing:3px;text-transform:uppercase;
+  color:#fff;background:var(--blue);border:none;
+  padding:15px;cursor:pointer;margin-top:16px;
+  transition:background .2s;
+}
+.quote-btn:hover{background:var(--blue-dk);}
+
+/* Preview area */
+.preview-area{background:#fff;border:1.5px solid var(--border);}
+.preview-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+}
+.preview-label{
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:8px;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#E53935;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.view-tabs{display:flex;gap:0;}
+.vtab{
+  font-family:var(--ff);font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+  background:#fff;border:1.5px solid var(--border);
+  border-right:none;padding:8px 18px;cursor:pointer;transition:all .2s;
+}
+.vtab:last-child{border-right:1.5px solid var(--border);}
+.vtab.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.preview-canvas{
+  min-height:440px;display:flex;
+  align-items:center;justify-content:center;
+  padding:32px 20px;background:#F9FAFB;
+}
+.preview-note{
+  padding:12px 18px;background:var(--blue-pale);
+  border-top:1px solid rgba(15,82,255,.15);
+  font-size:12px;color:var(--body);line-height:1.6;
+  font-family:var(--ff);letter-spacing:.5px;
+}
+.preview-note strong{color:var(--blue);font-weight:800;}
+
+/* ── TESTIMONIALS ── */
+#testi{background:#fff;}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:40px;
+}
+.testi-card{
+  background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:6px;padding:28px;
+}
+.testi-stars{color:var(--blue);font-size:16px;letter-spacing:2px;margin-bottom:14px;}
+.testi-text{
+  font-size:15px;color:var(--body);line-height:1.7;
+  margin-bottom:20px;font-style:italic;
+}
+.testi-who{font-family:var(--ff);font-size:13px;font-weight:800;letter-spacing:1px;color:var(--ink);}
+.testi-org{font-family:var(--ff);font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;}
+
+/* ── CTA BAND ── */
+.cta-band{
+  background:var(--blue);padding:72px 8vw;
+  display:grid;grid-template-columns:1fr auto;
+  gap:48px;align-items:center;
+}
+.cta-title{
+  font-family:var(--ff);font-size:clamp(32px,4vw,52px);
+  font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  color:#fff;line-height:1;
+}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.65);margin-top:10px;line-height:1.6;}
+.btn-white{
+  font-family:var(--ff);font-size:14px;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);background:#fff;
+  padding:16px 40px;white-space:nowrap;
+  transition:opacity .2s;display:inline-block;
+}
+.btn-white:hover{opacity:.9;}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:60px 8vw 32px;}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:52px;margin-bottom:48px;
+}
+.f-logo{
+  font-family:var(--ff);font-size:22px;font-weight:900;
+  letter-spacing:3px;text-transform:uppercase;color:#fff;
+  margin-bottom:12px;display:block;
+}
+.f-logo span{color:var(--blue);}
+.f-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;}
+.f-col h4{
+  font-family:var(--ff);font-size:10px;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-bottom:16px;
+}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.f-col a{font-size:13px;color:rgba(255,255,255,.5);transition:color .2s;}
+.f-col a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:24px;
+  display:flex;justify-content:space-between;
+  font-family:var(--ff);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+
+/* ── TICKER ── */
+.ticker{background:var(--blue);padding:13px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;gap:56px;animation:tick 24s linear infinite;}
+.ti{font-family:var(--ff);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);flex-shrink:0;}
+.td{color:rgba(255,255,255,.35);}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── MOBILE ── */
+@media(max-width:1100px){
+  .catalog-grid{grid-template-columns:repeat(3,1fr);}
+  .sports-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media(max-width:900px){
+  nav .nav-phone{display:none;}
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-right{grid-template-columns:repeat(4,1fr);grid-template-rows:160px;}
+  .trust-bar{grid-template-columns:1fr 1fr;}
+  .trust-item:nth-child(2){border-right:none;}
+  .trust-item:nth-child(3){border-top:1px solid var(--border);}
+  .trust-item:nth-child(4){border-right:none;border-top:1px solid var(--border);}
+  .sports-grid{grid-template-columns:repeat(3,1fr);}
+  .catalog-grid{grid-template-columns:repeat(2,1fr);}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .how-step{border-bottom:1px solid rgba(255,255,255,.08);}
+  .how-step:nth-child(2n){border-right:none;}
+  .tool-layout{grid-template-columns:1fr;}
+  .tool-panel{position:static;}
+  .photo-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px;}
+  .pg.span2{grid-column:span 2;grid-row:span 1;}
+  .testi-grid{grid-template-columns:1fr;}
+  .cta-band{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:600px){
+  section{padding:52px 5vw;}
+  .sports-grid{grid-template-columns:repeat(3,1fr);}
+  .catalog-grid{grid-template-columns:1fr 1fr;}
+  .photo-grid{grid-template-columns:1fr 1fr;}
+  .pg.span2{grid-column:span 1;grid-row:span 1;}
+  .how-grid{grid-template-columns:1fr;}
+  .how-step{border-right:none;}
+  .footer-grid{grid-template-columns:1fr;}
+  .two-col,.three-col{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  🏆 Free Custom Design · No Setup Fees · Ships in 3–4 Weeks
+  <span>·</span>
+  Call Us: (704) 555-0000
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-main">
+    <a href="#" class="nav-logo">Wear The <span>Banner</span></a>
+    <div class="nav-actions">
+      <span class="nav-phone">📞 (704) 555-0000</span>
+      <a href="design-tool.html" class="nav-studio"><span class="ai-spark"></span> AI Design Studio</a>
+      <a href="#contact" class="nav-quote">Get Free Quote</a>
+    </div>
+  </div>
+  <div class="sport-nav">
+    <a href="#" class="sport-link active">All</a>
+    <a href="#" class="sport-link">Football</a>
+    <a href="#" class="sport-link">Basketball</a>
+    <a href="#" class="sport-link">Baseball</a>
+    <a href="#" class="sport-link">Soccer</a>
+    <a href="#" class="sport-link">Volleyball</a>
+    <a href="#" class="sport-link">Track</a>
+    <a href="#" class="sport-link">Varsity Jackets</a>
+    <a href="#" class="sport-link">Greek</a>
+    <a href="#" class="sport-link">Flag Football</a>
+    <a href="design-tool.html" class="sport-link" style="color:var(--blue);margin-left:auto;">✦ AI Design Studio</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Custom Sublimated Uniforms</span>
+    <h1 class="hero-title">
+      Built to<br>Look<br><span class="hl">Elite.</span>
+    </h1>
+    <p class="hero-sub">Championship-grade custom uniforms and apparel for every sport and every organization. Free design, no minimums on most orders.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-blue">Shop Uniforms</a>
+      <a href="#mockup" class="btn-wht">Design Preview Tool</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <img src="IMG_7405.JPEG" alt="Football uniform">
+      <span class="hero-card-label">Football</span>
+    </div>
+    <div class="hero-card">
+      <img src="IMG_7410.JPEG" alt="Football jersey">
+      <span class="hero-card-label">Jerseys</span>
+    </div>
+    <div class="hero-card">
+      <img src="IMG_7416.JPEG" alt="Varsity jacket">
+      <span class="hero-card-label">Varsity Jackets</span>
+    </div>
+    <div class="hero-card">
+      <img src="IMG_7414.JPEG" alt="Custom jacket back">
+      <span class="hero-card-label">Greek / Org</span>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ti">Football Uniforms</span><span class="ti td">✦</span>
+    <span class="ti">Varsity Jackets</span><span class="ti td">✦</span>
+    <span class="ti">Free Design</span><span class="ti td">✦</span>
+    <span class="ti">Greek Apparel</span><span class="ti td">✦</span>
+    <span class="ti">No Setup Fees</span><span class="ti td">✦</span>
+    <span class="ti">Youth Leagues</span><span class="ti td">✦</span>
+    <span class="ti">Flag Football</span><span class="ti td">✦</span>
+    <span class="ti">Ships 3–4 Weeks</span><span class="ti td">✦</span>
+    <span class="ti">Football Uniforms</span><span class="ti td">✦</span>
+    <span class="ti">Varsity Jackets</span><span class="ti td">✦</span>
+    <span class="ti">Free Design</span><span class="ti td">✦</span>
+    <span class="ti">Greek Apparel</span><span class="ti td">✦</span>
+    <span class="ti">No Setup Fees</span><span class="ti td">✦</span>
+    <span class="ti">Youth Leagues</span><span class="ti td">✦</span>
+    <span class="ti">Flag Football</span><span class="ti td">✦</span>
+    <span class="ti">Ships 3–4 Weeks</span><span class="ti td">✦</span>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">🎨</div>
+    <div><p class="trust-title">Free Custom Design</p><p class="trust-sub">In-house designers, unlimited revisions</p></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">⚡</div>
+    <div><p class="trust-title">3–4 Week Turnaround</p><p class="trust-sub">From approval to delivery</p></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">📦</div>
+    <div><p class="trust-title">No Setup Fees</p><p class="trust-sub">What you see is what you pay</p></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🏆</div>
+    <div><p class="trust-title">500+ Teams Outfitted</p><p class="trust-sub">Youth, HS, college & Greek orgs</p></div>
+  </div>
+</div>
+
+<!-- SPORT CATEGORIES -->
+<section id="sports">
+  <div class="sec-head">
+    <div>
+      <span class="sec-label">Browse by Sport</span>
+      <h2 class="sec-title">Shop by Category</h2>
+    </div>
+  </div>
+  <div class="sports-grid">
+    <div class="sport-card"><span class="sport-icon">🏈</span><span class="sport-name">Football</span></div>
+    <div class="sport-card"><span class="sport-icon">🏀</span><span class="sport-name">Basketball</span></div>
+    <div class="sport-card"><span class="sport-icon">⚾</span><span class="sport-name">Baseball</span></div>
+    <div class="sport-card"><span class="sport-icon">⚽</span><span class="sport-name">Soccer</span></div>
+    <div class="sport-card"><span class="sport-icon">🏐</span><span class="sport-name">Volleyball</span></div>
+    <div class="sport-card"><span class="sport-icon">🧥</span><span class="sport-name">Varsity Jackets</span></div>
+    <div class="sport-card"><span class="sport-icon">🏃</span><span class="sport-name">Track & Field</span></div>
+    <div class="sport-card"><span class="sport-icon">🚩</span><span class="sport-name">Flag Football</span></div>
+    <div class="sport-card"><span class="sport-icon">🔱</span><span class="sport-name">Greek / Org</span></div>
+    <div class="sport-card"><span class="sport-icon">🥍</span><span class="sport-name">Lacrosse</span></div>
+    <div class="sport-card"><span class="sport-icon">🤼</span><span class="sport-name">Wrestling</span></div>
+    <div class="sport-card"><span class="sport-icon">🏑</span><span class="sport-name">Field Hockey</span></div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="sec-head">
+    <div>
+      <span class="sec-label">Our Products</span>
+      <h2 class="sec-title">Uniform Catalog</h2>
+    </div>
+    <a href="#contact" class="sec-link">Request Custom Quote</a>
+  </div>
+
+  <div class="catalog-filters">
+    <button class="filter-btn active" onclick="filterCat(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterCat(this,'football')">Football</button>
+    <button class="filter-btn" onclick="filterCat(this,'basketball')">Basketball</button>
+    <button class="filter-btn" onclick="filterCat(this,'jacket')">Varsity Jackets</button>
+    <button class="filter-btn" onclick="filterCat(this,'flag')">Flag Football</button>
+    <button class="filter-btn" onclick="filterCat(this,'greek')">Greek / Org</button>
+    <button class="filter-btn" onclick="filterCat(this,'package')">Full Packages</button>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid">
+
+    <!-- Real photo cards -->
+    <div class="product-card" data-cat="football">
+      <div class="pc-img">
+        <img src="IMG_7405.JPEG" alt="Central Football Full Set">
+        <span class="pc-badge">Best Seller</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Pro Sublimated Set</p>
+        <p class="pc-sub">Jersey + Game Pants · Football</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#1A237E;" title="Navy"></span>
+          <span class="swatch" style="background:#B71C1C;" title="Red"></span>
+          <span class="swatch" style="background:#1B5E20;" title="Green"></span>
+          <span class="swatch" style="background:#212121;" title="Black"></span>
+          <span class="swatch" style="background:#C9A84C;" title="Gold"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Pro Sublimated Set')">Get Quote</button>
+          <button class="pc-btn ghost" onclick="showPreview()">Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="football">
+      <div class="pc-img">
+        <img src="IMG_7410.JPEG" alt="Parkwood Football Jersey">
+        <span class="pc-badge new">Featured</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Classic Panel Jersey</p>
+        <p class="pc-sub">Jersey + Pants · Football</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#1A237E;"></span>
+          <span class="swatch" style="background:#37474F;"></span>
+          <span class="swatch" style="background:#4A148C;"></span>
+          <span class="swatch" style="background:#0A0A0A;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Classic Panel Jersey')">Get Quote</button>
+          <button class="pc-btn ghost" onclick="showPreview()">Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="jacket greek">
+      <div class="pc-img">
+        <img src="IMG_7416.JPEG" alt="KAY Varsity Jacket">
+        <span class="pc-badge">Greek Fav</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Custom Varsity Jacket</p>
+        <p class="pc-sub">Wool + Satin · Greek / Team</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#0A0A0A;"></span>
+          <span class="swatch" style="background:#B71C1C;"></span>
+          <span class="swatch" style="background:#1A237E;"></span>
+          <span class="swatch" style="background:#4A148C;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Custom Varsity Jacket')">Get Quote</button>
+          <button class="pc-btn ghost">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="greek jacket">
+      <div class="pc-img">
+        <img src="IMG_7414.JPEG" alt="Total Pakkage Custom Jacket">
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Org / Chapter Jacket</p>
+        <p class="pc-sub">Custom Back Art · Chenille Patches</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#0A0A0A;"></span>
+          <span class="swatch" style="background:#1A237E;"></span>
+          <span class="swatch" style="background:#B71C1C;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Org Chapter Jacket')">Get Quote</button>
+          <button class="pc-btn ghost">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER CARDS -->
+    <div class="product-card" data-cat="football flag">
+      <div class="pc-img">
+        <div class="uni-placeholder">
+          <svg class="uni-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,30 L8,12 L0,36 L12,44 L12,148 L108,148 L108,44 L120,36 L112,12 L100,30 Q80,38 60,38 Q40,38 20,30Z" fill="#0F52FF"/>
+            <text x="60" y="105" text-anchor="middle" fill="white" font-size="32" font-family="Barlow Condensed,sans-serif" font-weight="900">00</text>
+          </svg>
+          <span style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;">Coming Soon</span>
+        </div>
+        <span class="pc-badge">Flag Football</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Flag Football Jersey</p>
+        <p class="pc-sub">Lightweight Performance · Min. 6 pcs</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#0F52FF;"></span>
+          <span class="swatch" style="background:#B71C1C;"></span>
+          <span class="swatch" style="background:#1B5E20;"></span>
+          <span class="swatch" style="background:#212121;"></span>
+          <span class="swatch" style="background:#F57F17;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Flag Football Jersey')">Get Quote</button>
+          <button class="pc-btn ghost" onclick="showPreview()">Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="football package">
+      <div class="pc-img">
+        <div class="uni-placeholder">
+          <svg class="uni-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(0,10) scale(0.68)">
+              <path d="M20,30L8,12L0,36L12,44L12,148L108,148L108,44L120,36L112,12L100,30Q80,38 60,38Q40,38 20,30Z" fill="#1A237E"/>
+              <text x="60" y="105" text-anchor="middle" fill="white" font-size="32" font-family="Barlow Condensed,sans-serif" font-weight="900">00</text>
+            </g>
+            <g transform="translate(108,0) scale(0.68)">
+              <rect x="6" y="0" width="108" height="14" rx="3" fill="#1A237E"/>
+              <rect x="6" y="14" width="50" height="130" rx="5" fill="#1A237E"/>
+              <rect x="64" y="14" width="50" height="130" rx="5" fill="#1A237E"/>
+              <rect x="14" y="14" width="6" height="130" fill="white" opacity=".2"/>
+              <rect x="108" y="14" width="6" height="130" fill="white" opacity=".2"/>
+            </g>
+          </svg>
+          <span style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;">Coming Soon</span>
+        </div>
+        <span class="pc-badge">Best Value</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Full Team Package</p>
+        <p class="pc-sub">Jersey + Pants + Warmup + Bag</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#1A237E;"></span>
+          <span class="swatch" style="background:#B71C1C;"></span>
+          <span class="swatch" style="background:#212121;"></span>
+          <span class="swatch" style="background:#4A148C;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Full Team Package')">Get Quote</button>
+          <button class="pc-btn ghost" onclick="showPreview()">Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="football">
+      <div class="pc-img">
+        <div class="uni-placeholder" style="background:linear-gradient(145deg,#FFF8E1,#FFF3CD);">
+          <svg class="uni-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,30 L8,12 L0,36 L12,44 L12,148 L108,148 L108,44 L120,36 L112,12 L100,30 Q80,38 60,38 Q40,38 20,30Z" fill="#212121"/>
+            <text x="60" y="105" text-anchor="middle" fill="#C9A84C" font-size="32" font-family="Barlow Condensed,sans-serif" font-weight="900">00</text>
+          </svg>
+          <span style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#888;">Coming Soon</span>
+        </div>
+        <span class="pc-badge">New Style</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Stealth Edition Jersey</p>
+        <p class="pc-sub">All-Over Sublimation · Football</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#212121;"></span>
+          <span class="swatch" style="background:#37474F;"></span>
+          <span class="swatch" style="background:#263238;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Stealth Edition Jersey')">Get Quote</button>
+          <button class="pc-btn ghost" onclick="showPreview()">Preview</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-cat="greek">
+      <div class="pc-img">
+        <img src="IMG_7415.JPEG" alt="Greek chapter jacket sleeve detail">
+        <span class="pc-badge">Greek</span>
+      </div>
+      <div class="pc-info">
+        <p class="pc-name">Sleeve Scroll Jacket</p>
+        <p class="pc-sub">Line Names · Chapter Details</p>
+        <div class="pc-swatches">
+          <span class="swatch" style="background:#0A0A0A;"></span>
+          <span class="swatch" style="background:#1A237E;"></span>
+          <span class="swatch" style="background:#4A148C;"></span>
+          <span class="swatch" style="background:#B71C1C;"></span>
+        </div>
+        <div class="pc-actions">
+          <button class="pc-btn primary" onclick="openQuote('Sleeve Scroll Jacket')">Get Quote</button>
+          <button class="pc-btn ghost">View Details</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY: REAL SHOTS -->
+<section id="gallery" style="padding:0;">
+  <div class="gallery-header">
+    <div>
+      <span class="sec-label">Portfolio</span>
+      <h2 class="sec-title">Real Orders,<br>Real Teams</h2>
+    </div>
+    <a href="#contact" class="btn-blue">Start Your Order</a>
+  </div>
+  <div class="photo-grid">
+    <div class="pg span2">
+      <img src="IMG_7405.JPEG" alt="Central Football full uniform set">
+      <span class="pg-tag">Central Football</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7411.JPEG" alt="Drip Boyz gold jersey">
+      <span class="pg-tag">Drip Boyz</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7413.JPEG" alt="Irish jersey detail">
+      <span class="pg-tag">Irish — Detail</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7416.JPEG" alt="KAY varsity jacket">
+      <span class="pg-tag">KAY Varsity</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7415.JPEG" alt="KAY sleeve detail">
+      <span class="pg-tag">KAY Sleeve Detail</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7414.JPEG" alt="Total Pakkage jacket back">
+      <span class="pg-tag">Total Pakkage</span>
+    </div>
+    <div class="pg">
+      <img src="IMG_7410.JPEG" alt="Parkwood football jersey">
+      <span class="pg-tag">Parkwood Football</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="sec-head" style="border:none;">
+    <div>
+      <span class="sec-label" style="color:rgba(255,255,255,.4);">The Process</span>
+      <h2 class="sec-title" style="color:#fff;">How It Works</h2>
+    </div>
+  </div>
+  <div class="how-grid">
+    <div class="how-step"><span class="how-num">01</span><h3 class="how-title">Submit Your Vision</h3><p class="how-desc">Tell us your colors, team name, and style. Upload logos or reference art. No design skills needed.</p></div>
+    <div class="how-step"><span class="how-num">02</span><h3 class="how-title">Get Your Mockup</h3><p class="how-desc">In-house designers deliver a full digital mockup within 48 hours. Free revisions until it's exactly right.</p></div>
+    <div class="how-step"><span class="how-num">03</span><h3 class="how-title">Approve & Pay</h3><p class="how-desc">Lock in roster sizes, approve the design, submit your deposit. Production starts immediately.</p></div>
+    <div class="how-step"><span class="how-num">04</span><h3 class="how-title">Gear Delivered</h3><p class="how-desc">Championship uniforms at your door in 3–4 weeks from approval. Every order quality checked.</p></div>
+  </div>
+</section>
+
+<!-- AI DESIGN STUDIO FEATURE SECTION -->
+<section id="mockup" style="background:var(--black);padding:0;overflow:hidden;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;min-height:560px;">
+
+    <!-- LEFT: feature list -->
+    <div style="padding:72px 8vw 72px 8vw;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(255,255,255,.08);">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(15,82,255,.15);border:1px solid rgba(15,82,255,.3);padding:7px 16px;margin-bottom:28px;width:fit-content;">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--blue);animation:spark 2s infinite;display:block;"></span>
+        <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--blue);">AI-Powered · First in Uniform Industry</span>
+      </div>
+      <h2 style="font-family:var(--ff);font-size:clamp(36px,4vw,58px);font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;line-height:.95;margin-bottom:20px;">
+        The Only<br>Uniform<br><span style="color:var(--blue);">Design AI</span><br>That Builds<br>With You.
+      </h2>
+      <p style="font-size:15px;color:rgba(255,255,255,.5);line-height:1.7;max-width:380px;margin-bottom:36px;">Describe your vision in plain English. Upload your logo. Watch your uniform appear in real time — front, back, and full set. No designer needed.</p>
+
+      <!-- Feature pills -->
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(15,82,255,.12);border:1px solid rgba(15,82,255,.25);padding:5px 12px;white-space:nowrap;flex-shrink:0;">AI VIBE GEN</span>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);line-height:1.5;">Type "all black stealth, gold numbers, aggressive" — AI picks exact colors, patterns, and layout instantly.</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(15,82,255,.12);border:1px solid rgba(15,82,255,.25);padding:5px 12px;white-space:nowrap;flex-shrink:0;">COLOR EXTRACT</span>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);line-height:1.5;">Upload your team logo — AI reads your brand colors and auto-applies them to the jersey. Perfect match, one click.</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(15,82,255,.12);border:1px solid rgba(15,82,255,.25);padding:5px 12px;white-space:nowrap;flex-shrink:0;">LIVE CANVAS</span>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);line-height:1.5;">Football, Basketball, Baseball, Varsity Jacket — all rendered live with 8 pattern styles and unlimited color combos.</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(15,82,255,.12);border:1px solid rgba(15,82,255,.25);padding:5px 12px;white-space:nowrap;flex-shrink:0;">FRONT + BACK</span>
+          <span style="font-size:14px;color:rgba(255,255,255,.6);line-height:1.5;">See your design from every angle — front, back, side-by-side, and full set with matching pants. Download as PNG.</span>
+        </div>
+      </div>
+
+      <a href="design-tool.html" style="display:inline-flex;align-items:center;gap:10px;font-family:var(--ff);font-size:14px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#fff;background:var(--blue);padding:16px 36px;transition:background .2s;width:fit-content;" onmouseover="this.style.background='#0A3DD4'" onmouseout="this.style.background='var(--blue)'">
+        ✦ Open Design Studio →
+      </a>
+    </div>
+
+    <!-- RIGHT: canvas preview teaser -->
+    <div style="position:relative;overflow:hidden;background:#0D0D0D;display:flex;flex-direction:column;">
+
+      <!-- Mini live demo embedded -->
+      <div style="padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#E53935;animation:blink 1.8s infinite;display:block;"></span>
+          <span style="font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);">Live Preview</span>
+        </div>
+        <div style="display:flex;gap:0;" id="demoViewTabs">
+          <button onclick="setDemoView('front',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:#0F52FF;color:#fff;border:1px solid #0F52FF;padding:6px 14px;cursor:pointer;border-right:none;" class="demo-vtab on">Front</button>
+          <button onclick="setDemoView('back',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);padding:6px 14px;cursor:pointer;border-right:none;" class="demo-vtab">Back</button>
+          <button onclick="setDemoView('both',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);padding:6px 14px;cursor:pointer;" class="demo-vtab">Both</button>
+        </div>
+      </div>
+
+      <!-- Canvas -->
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px;min-height:320px;">
+        <canvas id="demoCanvas" width="560" height="360" style="display:block;max-width:100%;"></canvas>
+      </div>
+
+      <!-- Quick colorway row -->
+      <div style="padding:16px 24px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-right:4px;">Quick:</span>
+        <button onclick="demoColor('#0A0A0A','#C9A84C',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:5px 12px;cursor:pointer;transition:all .15s;">Black/Gold</button>
+        <button onclick="demoColor('#1A237E','#FFFFFF',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:5px 12px;cursor:pointer;transition:all .15s;">Navy/White</button>
+        <button onclick="demoColor('#B71C1C','#FFFFFF',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:5px 12px;cursor:pointer;transition:all .15s;">Crimson</button>
+        <button onclick="demoColor('#4A148C','#FFD600',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:5px 12px;cursor:pointer;transition:all .15s;">Purple/Gold</button>
+        <button onclick="demoColor('#1B5E20','#FFFFFF',this)" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:5px 12px;cursor:pointer;transition:all .15s;">Forest</button>
+        <a href="design-tool.html" style="margin-left:auto;font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);background:rgba(15,82,255,.12);border:1px solid rgba(15,82,255,.3);padding:5px 14px;">Full Studio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="sec-head">
+    <div><span class="sec-label">Customer Reviews</span><h2 class="sec-title">What Teams Are Saying</h2></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Won best uniforms at the tournament this year. The sublimation quality is unmatched. Every year our gear gets better."</p><p class="testi-who">Coach Marcus T.</p><p class="testi-org">Central Youth Football</p></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The varsity jackets for our chapter came out better than anything we've seen. Chenille work is immaculate. Whole line was locked in."</p><p class="testi-who">Darius W.</p><p class="testi-org">KAY — Fall 2021 Line</p></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Submitted concept Monday, mockup Wednesday, approved Thursday. Gear at our door in 3 weeks. Flawless from start to finish."</p><p class="testi-who">Natasha R.</p><p class="testi-org">Parkwood Athletics</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band" id="contact">
+  <div>
+    <h2 class="cta-title">Ready to Gear<br>Up Your Team?</h2>
+    <p class="cta-sub">Free design mockup in 48 hours · No setup fees · ships in 3–4 weeks</p>
+  </div>
+  <a href="mailto:orders@wearebanner.com" class="btn-white">Get Your Free Quote</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><span class="f-logo">Wear The <span>Banner</span></span><p class="f-desc">Championship-grade custom uniforms and apparel for youth leagues, schools, Greek organizations, and everyone in between. Charlotte, NC.</p></div>
+    <div class="f-col"><h4>Products</h4><ul><li><a href="#catalog">Football Uniforms</a></li><li><a href="#catalog">Varsity Jackets</a></li><li><a href="#catalog">Flag Football</a></li><li><a href="#catalog">Full Packages</a></li><li><a href="#catalog">Greek / Org Apparel</a></li></ul></div>
+    <div class="f-col"><h4>Company</h4><ul><li><a href="#gallery">Portfolio</a></li><li><a href="#how">How It Works</a></li><li><a href="#testi">Reviews</a></li><li><a href="design-tool.html">✦ AI Design Studio</a></li></ul></div>
+    <div class="f-col"><h4>Contact</h4><ul><li><a href="mailto:orders@wearebanner.com">orders@wearebanner.com</a></li><li><a href="tel:+17045550000">(704) 555-0000</a></li><li><a href="#contact">Get a Free Quote</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Wear The Banner. All rights reserved.</span><span>Charlotte, NC</span></div>
+</footer>
+
+<script>
+// ── DEMO CANVAS (homepage feature section) ──
+let demoView='front';
+let demoC1='#1A237E', demoTC='#FFFFFF';
+const DC=document.getElementById('demoCanvas');
+const DX=DC.getContext('2d');
+
+function demoAdj(h,a){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return'rgb('+Math.min(255,Math.max(0,r+a))+','+Math.min(255,Math.max(0,g+a))+','+Math.min(255,Math.max(0,b+a))+')';}
+
+function drawDemoJersey(ox,oy,sc,isBack){
+  DX.save();DX.translate(ox,oy);DX.scale(sc,sc);
+  const br=demoAdj(demoC1,22), dk=demoAdj(demoC1,-35);
+  const grad=DX.createLinearGradient(0,0,280,380);
+  grad.addColorStop(0,br);grad.addColorStop(1,dk);
+  DX.shadowColor='rgba(0,0,0,.25)';DX.shadowBlur=20;DX.shadowOffsetY=8;
+  DX.beginPath();
+  DX.moveTo(55,60);DX.lineTo(20,30);DX.lineTo(0,80);DX.lineTo(30,100);
+  DX.lineTo(30,360);DX.lineTo(250,360);DX.lineTo(250,100);
+  DX.lineTo(280,80);DX.lineTo(260,30);DX.lineTo(225,60);
+  DX.quadraticCurveTo(200,75,180,75);DX.lineTo(100,75);
+  DX.quadraticCurveTo(80,75,55,60);DX.closePath();
+  DX.fillStyle=grad;DX.fill();
+  DX.shadowColor='transparent';
+  // shoulder accent
+  DX.beginPath();DX.moveTo(0,80);DX.lineTo(30,100);DX.lineTo(30,148);DX.lineTo(0,128);DX.closePath();
+  DX.fillStyle=demoTC;DX.globalAlpha=.15;DX.fill();DX.globalAlpha=1;
+  DX.beginPath();DX.moveTo(280,80);DX.lineTo(250,100);DX.lineTo(250,148);DX.lineTo(280,128);DX.closePath();
+  DX.fillStyle=demoTC;DX.globalAlpha=.15;DX.fill();DX.globalAlpha=1;
+  // collar
+  DX.beginPath();DX.moveTo(100,75);DX.lineTo(108,100);DX.quadraticCurveTo(140,118,172,100);DX.lineTo(180,75);DX.closePath();
+  DX.fillStyle=dk;DX.globalAlpha=.5;DX.fill();DX.globalAlpha=1;
+  DX.beginPath();DX.moveTo(100,75);DX.quadraticCurveTo(140,106,180,75);
+  DX.strokeStyle=demoTC;DX.lineWidth=2.5;DX.globalAlpha=.5;DX.stroke();DX.globalAlpha=1;
+  // side stripes
+  DX.fillStyle=demoTC;DX.globalAlpha=.09;
+  DX.fillRect(30,118,11,242);DX.fillRect(239,118,11,242);DX.globalAlpha=1;
+  // number tabs
+  DX.fillStyle=demoTC;DX.globalAlpha=.7;
+  DX.beginPath();DX.roundRect(22,59,24,18,2);DX.fill();
+  DX.beginPath();DX.roundRect(234,59,24,18,2);DX.fill();DX.globalAlpha=1;
+  DX.fillStyle=demoC1;DX.font='800 9px "Barlow Condensed",sans-serif';DX.textAlign='center';
+  DX.fillText('00',34,72);DX.fillText('00',246,72);
+  // outline
+  DX.beginPath();DX.moveTo(55,60);DX.lineTo(20,30);DX.lineTo(0,80);DX.lineTo(30,100);DX.lineTo(30,360);DX.lineTo(250,360);DX.lineTo(250,100);DX.lineTo(280,80);DX.lineTo(260,30);DX.lineTo(225,60);DX.quadraticCurveTo(200,75,180,75);DX.lineTo(100,75);DX.quadraticCurveTo(80,75,55,60);DX.closePath();
+  DX.strokeStyle=dk;DX.lineWidth=1.5;DX.stroke();
+
+  if(!isBack){
+    DX.fillStyle=demoTC;DX.font='900 20px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.fillText('YOUR TEAM',140,150);
+    DX.save();DX.font='900 90px "Barlow Condensed",sans-serif';DX.textAlign='center';
+    DX.strokeStyle=demoC1;DX.lineWidth=6;DX.lineJoin='round';DX.strokeText('00',140,296);
+    DX.fillStyle=demoTC;DX.fillText('00',140,296);DX.restore();
+  } else {
+    DX.fillStyle=demoTC;DX.globalAlpha=.45;DX.font='700 14px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.fillText('LAST NAME',140,165);DX.globalAlpha=1;
+    DX.save();DX.font='900 90px "Barlow Condensed",sans-serif';DX.textAlign='center';
+    DX.strokeStyle=demoC1;DX.lineWidth=6;DX.strokeText('00',140,296);
+    DX.fillStyle=demoTC;DX.fillText('00',140,296);DX.restore();
+    DX.fillStyle=demoTC;DX.globalAlpha=.22;DX.font='10px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.fillText('WEAREBANNER.COM',140,348);DX.globalAlpha=1;
+  }
+  DX.restore();
+}
+
+function drawDemoPants(ox,oy,sc){
+  DX.save();DX.translate(ox,oy);DX.scale(sc,sc);
+  const dk=demoAdj(demoC1,-30),br=demoAdj(demoC1,18);
+  const grad=DX.createLinearGradient(0,0,240,290);grad.addColorStop(0,br);grad.addColorStop(1,dk);
+  DX.fillStyle=demoTC;DX.globalAlpha=.8;DX.beginPath();DX.roundRect(0,0,240,28,3);DX.fill();DX.globalAlpha=1;
+  DX.fillStyle=demoC1;DX.font='800 11px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.fillText('YOUR TEAM',120,18);
+  DX.fillStyle=grad;DX.beginPath();DX.roundRect(0,28,108,258,6);DX.fill();
+  DX.beginPath();DX.roundRect(132,28,108,258,6);DX.fill();
+  DX.fillStyle=demoTC;DX.globalAlpha=.18;
+  DX.fillRect(12,28,9,258);DX.fillRect(25,28,3,258);
+  DX.fillRect(219,28,9,258);DX.fillRect(213,28,3,258);DX.globalAlpha=1;
+  DX.fillStyle=demoTC;DX.globalAlpha=.2;DX.font='900 34px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.fillText('00',54,172);DX.globalAlpha=1;
+  DX.restore();
+}
+
+function renderDemo(){
+  DX.clearRect(0,0,DC.width,DC.height);
+  DX.fillStyle='#111';DX.fillRect(0,0,DC.width,DC.height);
+  if(demoView==='front') drawDemoJersey(140,10,1,false);
+  else if(demoView==='back') drawDemoJersey(140,10,1,true);
+  else {
+    // both — back left, front right
+    DX.save();DX.scale(.72,.72);drawDemoJersey(15,25,1,true);DX.restore();
+    DX.save();DX.translate(290,0);DX.scale(.72,.72);drawDemoJersey(30,25,1,false);DX.restore();
+    DX.fillStyle='rgba(255,255,255,.25)';DX.font='700 10px "Barlow Condensed",sans-serif';DX.textAlign='center';DX.letterSpacing='3px';
+    DX.fillText('BACK',145,355);DX.fillText('FRONT',434,355);
+  }
+}
+
+function setDemoView(v,btn){
+  demoView=v;
+  document.querySelectorAll('.demo-vtab').forEach(b=>{
+    b.style.background='transparent';b.style.color='rgba(255,255,255,.4)';b.style.borderColor='rgba(255,255,255,.15)';
+  });
+  btn.style.background='#0F52FF';btn.style.color='#fff';btn.style.borderColor='#0F52FF';
+  renderDemo();
+}
+
+function demoColor(c1,tc,btn){
+  demoC1=c1;demoTC=tc;
+  document.querySelectorAll('#mockup button[onclick^="demoColor"]').forEach(b=>{b.style.borderColor='rgba(255,255,255,.12)';b.style.color='rgba(255,255,255,.6)';});
+  btn.style.borderColor='var(--blue)';btn.style.color='#fff';
+  renderDemo();
+}
+
+renderDemo();
+
+// ── CATALOG FILTER ──
+function filterCat(btn,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat?.includes(cat)){card.style.display='block';}
+    else{card.style.display='none';}
+  });
+}
+
+// ── QUOTE & PREVIEW ──
+function openQuote(name){
+  const s=encodeURIComponent(`Quote Request — ${name}`);
+  const b=encodeURIComponent(`Hi, I'm interested in the ${name}. Can you send pricing and a custom mockup? Thanks!`);
+  window.location.href=`mailto:orders@wearebanner.com?subject=${s}&body=${b}`;
+}
+function showPreview(){window.location.href='design-tool.html';}
+
+// sport nav active state
+document.querySelectorAll('.sport-link').forEach(link=>{link.addEventListener('click',function(e){if(this.href&&this.href.includes('design-tool'))return;e.preventDefault();document.querySelectorAll('.sport-link').forEach(l=>l.classList.remove('active'));this.classList.add('active');});});
+</script>
+
+</body>
+</html>

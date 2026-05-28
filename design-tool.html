@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Your Uniform — Wear The Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0F52FF; --blue-dk:#0A3DD4; --blue-pale:#EEF2FF;
+  --black:#0A0A0A; --ink:#111; --body:#555; --muted:#999;
+  --border:#E5E5E5; --bg:#fff; --bg2:#F6F7F9;
+  --ff:'Barlow Condensed',sans-serif; --fb:'Barlow',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg2);color:var(--ink);font-family:var(--fb);min-height:100vh;}
+
+/* ── TOP ── */
+.topbar{
+  background:var(--black); padding:14px 5vw;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{font-family:var(--ff);font-size:22px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#fff;text-decoration:none;}
+.logo span{color:var(--blue);}
+.back-link{font-family:var(--ff);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;display:flex;align-items:center;gap:6px;}
+.back-link:hover{color:#fff;}
+
+/* ── HERO STRIP ── */
+.tool-hero{
+  background:var(--blue); padding:28px 5vw;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.tool-hero h1{font-family:var(--ff);font-size:clamp(26px,3vw,38px);font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;line-height:1;}
+.tool-hero p{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px;}
+.ai-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 16px;color:#fff;font-family:var(--ff);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#4AFF91;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* ── MAIN LAYOUT ── */
+.main{display:grid;grid-template-columns:320px 1fr 300px;gap:16px;padding:16px 5vw 40px;max-width:1400px;margin:0 auto;}
+
+/* ── PANELS ── */
+.panel{background:#fff;border:1px solid var(--border);}
+.panel-head{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.panel-head h3{font-family:var(--ff);font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);}
+.ph-icon{width:8px;height:8px;border-radius:50%;background:var(--blue);}
+.panel-body{padding:16px 18px;}
+
+/* ── AI VIBE BOX ── */
+.ai-section{
+  background:linear-gradient(135deg,#0A0A0A 0%,#0D1A3A 100%);
+  border:1px solid rgba(15,82,255,.3);
+  padding:20px;margin-bottom:16px;
+}
+.ai-section-label{font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ai-section-label::before{content:'✦';color:var(--blue);}
+.ai-textarea{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(15,82,255,.3);
+  color:#fff;font-family:var(--fb);font-size:13px;line-height:1.6;
+  padding:12px;resize:none;height:90px;transition:border-color .2s;
+}
+.ai-textarea::placeholder{color:rgba(255,255,255,.3);}
+.ai-textarea:focus{outline:none;border-color:var(--blue);}
+.ai-examples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.ai-chip{
+  font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:1px;
+  color:rgba(255,255,255,.5);background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);padding:4px 10px;cursor:pointer;transition:all .2s;
+}
+.ai-chip:hover{color:#fff;border-color:rgba(15,82,255,.6);background:rgba(15,82,255,.15);}
+.ai-gen-btn{
+  width:100%;font-family:var(--ff);font-size:13px;font-weight:900;letter-spacing:3px;text-transform:uppercase;
+  color:#fff;background:var(--blue);border:none;padding:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;margin-top:10px;
+}
+.ai-gen-btn:hover{background:var(--blue-dk);}
+.ai-gen-btn.loading{background:#444;cursor:wait;}
+.ai-result{
+  margin-top:12px;padding:12px;background:rgba(74,255,145,.06);
+  border-left:2px solid #4AFF91;display:none;
+}
+.ai-result p{font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;}
+.ai-result strong{color:#4AFF91;font-weight:600;}
+
+/* ── LOGO EXTRACTOR ── */
+.extract-zone{
+  border:1.5px dashed var(--border);padding:18px;text-align:center;
+  cursor:pointer;position:relative;transition:all .2s;background:var(--bg2);
+}
+.extract-zone:hover,.extract-zone.over{border-color:var(--blue);background:var(--blue-pale);}
+.extract-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;}
+.ez-icon{font-size:24px;display:block;margin-bottom:6px;}
+.ez-label{font-family:var(--ff);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);}
+.ez-hint{font-size:11px;color:var(--muted);margin-top:2px;}
+.color-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.color-chip{
+  width:32px;height:32px;border-radius:3px;cursor:pointer;
+  border:2px solid transparent;transition:all .15s;position:relative;
+}
+.color-chip:hover{transform:scale(1.15);}
+.color-chip.selected{border-color:var(--ink);}
+.chip-label{font-size:9px;margin-top:3px;text-align:center;color:var(--muted);font-family:var(--ff);letter-spacing:1px;}
+
+/* ── FORM FIELDS ── */
+.f-row{margin-bottom:14px;}
+.f-lbl{font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px;}
+select,input[type=text]{
+  width:100%;background:#fff;border:1px solid var(--border);
+  color:var(--ink);font-family:var(--ff);font-size:14px;
+  letter-spacing:.5px;padding:9px 12px;appearance:none;transition:border-color .2s;
+}
+select:focus,input[type=text]:focus{outline:none;border-color:var(--blue);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+input[type=color]{width:100%;height:38px;padding:2px;border:1px solid var(--border);cursor:pointer;background:#fff;}
+input[type=range]{width:100%;accent-color:var(--blue);margin-top:4px;}
+.range-row{display:flex;align-items:center;gap:8px;}
+.range-val{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--blue);min-width:28px;text-align:right;}
+
+/* ── GARMENT TABS ── */
+.gtabs{display:flex;gap:0;margin-bottom:14px;flex-wrap:wrap;}
+.gtab{
+  font-family:var(--ff);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);background:#fff;border:1px solid var(--border);
+  border-right:none;padding:8px 14px;cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.gtab:last-child{border-right:1px solid var(--border);}
+.gtab.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* ── VIEW TABS ── */
+.vtabs{display:flex;gap:0;}
+.vtab{
+  font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);background:#fff;border:1px solid var(--border);
+  border-right:none;padding:7px 14px;cursor:pointer;transition:all .2s;
+}
+.vtab:last-child{border-right:1px solid var(--border);}
+.vtab.on{background:var(--black);color:#fff;border-color:var(--black);}
+
+/* ── CANVAS AREA ── */
+.canvas-area{background:var(--bg2);min-height:520px;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;}
+canvas{display:block;max-width:100%;}
+.live-pill{
+  position:absolute;top:12px;right:12px;
+  background:rgba(10,10,10,.8);color:#fff;
+  font-family:var(--ff);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 12px;display:flex;align-items:center;gap:6px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#E53935;animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.canvas-topbar{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+
+/* ── PATTERN PICKER ── */
+.pattern-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;}
+.pat-btn{
+  aspect-ratio:1;border:1.5px solid var(--border);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+  font-size:18px;background:#fff;
+}
+.pat-btn:hover,.pat-btn.on{border-color:var(--blue);background:var(--blue-pale);}
+
+/* ── RIGHT PANEL ── */
+.quote-btn{
+  width:100%;font-family:var(--ff);font-size:14px;font-weight:900;
+  letter-spacing:3px;text-transform:uppercase;color:#fff;background:var(--blue);
+  border:none;padding:16px;cursor:pointer;transition:background .2s;margin-bottom:8px;
+}
+.quote-btn:hover{background:var(--blue-dk);}
+.save-btn{
+  width:100%;font-family:var(--ff);font-size:13px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:#fff;
+  border:1px solid var(--border);padding:13px;cursor:pointer;margin-bottom:16px;transition:border-color .2s;
+}
+.save-btn:hover{border-color:var(--ink);}
+
+.spec-card{background:var(--bg2);padding:14px;border:1px solid var(--border);margin-bottom:12px;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{font-family:var(--ff);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.spec-val{font-family:var(--ff);font-size:13px;font-weight:800;color:var(--ink);}
+.spec-swatch{width:18px;height:18px;border-radius:2px;border:1px solid var(--border);display:inline-block;vertical-align:middle;margin-right:4px;}
+
+.suggested-head{font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.suggested-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.sug-card{
+  border:1px solid var(--border);padding:8px;cursor:pointer;
+  background:#fff;transition:border-color .2s;text-align:center;
+}
+.sug-card:hover{border-color:var(--blue);}
+.sug-swatch{height:28px;margin-bottom:4px;border-radius:2px;}
+.sug-name{font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink);}
+
+/* ── UPLOAD THUMB ── */
+.logo-thumb-row{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px;background:var(--bg2);border:1px solid var(--border);}
+.logo-thumb-row img{max-height:40px;max-width:70px;object-fit:contain;}
+.rm-btn{font-family:var(--ff);font-size:10px;letter-spacing:1px;text-transform:uppercase;background:none;border:1px solid var(--border);color:var(--muted);padding:4px 10px;cursor:pointer;}
+
+/* mobile */
+@media(max-width:1100px){.main{grid-template-columns:280px 1fr 260px;}}
+@media(max-width:900px){.main{grid-template-columns:1fr;}.canvas-area{min-height:400px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="logo">Wear The <span>Banner</span></a>
+  <a href="index.html" class="back-link">← Back to Site</a>
+</div>
+
+<div class="tool-hero">
+  <div>
+    <h1>AI Uniform Design Studio</h1>
+    <p>Describe your vision, upload your logo, and see it live — then request your quote in seconds.</p>
+  </div>
+  <div class="ai-badge"><span class="ai-dot"></span> AI-Powered · Free to Use</div>
+</div>
+
+<div class="main">
+
+  <!-- LEFT PANEL -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <!-- AI VIBE GENERATOR -->
+    <div class="ai-section">
+      <div class="ai-section-label">AI Design Generator</div>
+      <textarea class="ai-textarea" id="vibeInput" placeholder="Describe your uniform... e.g. 'all black stealth with gold numbers, aggressive geometric pattern on the shoulders'"></textarea>
+      <div class="ai-examples">
+        <span class="ai-chip" onclick="setVibe('all black with gold trim, clean and elite')">Black & Gold Elite</span>
+        <span class="ai-chip" onclick="setVibe('purple and gold like royalty, bold and intimidating')">Purple Royalty</span>
+        <span class="ai-chip" onclick="setVibe('fire red with white, fast and aggressive energy')">Red Fire</span>
+        <span class="ai-chip" onclick="setVibe('navy blue classic look, old school varsity feel')">Classic Navy</span>
+        <span class="ai-chip" onclick="setVibe('all white clean with sky blue accents, fresh and crisp')">Clean Ice</span>
+        <span class="ai-chip" onclick="setVibe('forest green with gold, championship winning energy')">Forest Gold</span>
+      </div>
+      <button class="ai-gen-btn" id="genBtn" onclick="generateDesign()">
+        <span>✦</span> Generate My Design
+      </button>
+      <div class="ai-result" id="aiResult"></div>
+    </div>
+
+    <!-- LOGO COLOR EXTRACTOR -->
+    <div class="panel">
+      <div class="panel-head"><div class="ph-icon"></div><h3>Logo Color Extractor</h3></div>
+      <div class="panel-body">
+        <div class="extract-zone" id="extractZone">
+          <input type="file" accept="image/*" id="logoExtract" onchange="extractColors(event)">
+          <span class="ez-icon">🎨</span>
+          <p class="ez-label">Upload Your Logo</p>
+          <p class="ez-hint">AI reads your brand colors instantly</p>
+        </div>
+        <div id="extractedColors" style="display:none;">
+          <p style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:10px 0 6px;">Extracted Colors — Click to Apply</p>
+          <div class="color-chips" id="colorChips"></div>
+          <canvas id="colorCanvas" style="display:none;"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- GARMENT SELECT -->
+    <div class="panel">
+      <div class="panel-head"><div class="ph-icon"></div><h3>Garment Type</h3></div>
+      <div class="panel-body">
+        <div class="gtabs">
+          <button class="gtab on" onclick="setGarment('football',this)">Football</button>
+          <button class="gtab" onclick="setGarment('basketball',this)">Basketball</button>
+          <button class="gtab" onclick="setGarment('baseball',this)">Baseball</button>
+          <button class="gtab" onclick="setGarment('jacket',this)">Jacket</button>
+        </div>
+        <div class="f-row">
+          <span class="f-lbl">Pattern / Style</span>
+          <div class="pattern-grid" id="patternGrid">
+            <button class="pat-btn on" onclick="setPat('solid',this)" title="Solid">◼</button>
+            <button class="pat-btn" onclick="setPat('gradient',this)" title="Gradient">▦</button>
+            <button class="pat-btn" onclick="setPat('geo',this)" title="Geometric">◆</button>
+            <button class="pat-btn" onclick="setPat('lightning',this)" title="Lightning">⚡</button>
+            <button class="pat-btn" onclick="setPat('camo',this)" title="Camo">🌿</button>
+            <button class="pat-btn" onclick="setPat('stripes',this)" title="Stripes">☰</button>
+            <button class="pat-btn" onclick="setPat('waves',this)" title="Waves">〜</button>
+            <button class="pat-btn" onclick="setPat('clean',this)" title="Clean">○</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CENTER: CANVAS -->
+  <div style="display:flex;flex-direction:column;gap:0;">
+    <div class="panel" style="flex:1;">
+      <div class="canvas-topbar">
+        <div class="vtabs">
+          <button class="vtab on" onclick="setView('front',this)">Front</button>
+          <button class="vtab" onclick="setView('back',this)">Back</button>
+          <button class="vtab" onclick="setView('both',this)">Front + Back</button>
+          <button class="vtab" onclick="setView('fullset',this)">Full Set</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button onclick="downloadDesign()" style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;cursor:pointer;">↓ Save PNG</button>
+        </div>
+      </div>
+      <div class="canvas-area" id="canvasArea">
+        <canvas id="mainCanvas" width="700" height="500"></canvas>
+        <div class="live-pill"><span class="live-dot"></span> Live Preview</div>
+      </div>
+
+      <!-- COLORS + TEXT ROW -->
+      <div style="padding:16px 18px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;background:var(--bg2);">
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Primary Color</span>
+          <input type="color" id="c1" value="#1A237E" oninput="drawAll()">
+        </div>
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Secondary Color</span>
+          <input type="color" id="c2" value="#FFFFFF" oninput="drawAll()">
+        </div>
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Accent Color</span>
+          <input type="color" id="c3" value="#C9A84C" oninput="drawAll()">
+        </div>
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Numbers & Text</span>
+          <input type="color" id="c4" value="#FFFFFF" oninput="drawAll()">
+        </div>
+      </div>
+
+      <div style="padding:12px 18px;border-top:1px solid var(--border);display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;background:#fff;">
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Team / Org Name</span>
+          <input type="text" id="tName" value="YOUR TEAM" maxlength="14" oninput="drawAll()" style="text-transform:uppercase;">
+        </div>
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Number</span>
+          <input type="text" id="tNum" value="00" maxlength="2" oninput="drawAll()" style="text-align:center;font-size:20px;">
+        </div>
+        <div class="f-row" style="margin:0;">
+          <span class="f-lbl">Upload Logo</span>
+          <div style="position:relative;border:1px solid var(--border);background:var(--bg2);height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;">
+            <input type="file" accept="image/*" id="logoFile" onchange="handleLogoUpload(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;">
+            <span style="font-family:var(--ff);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);" id="logoFileLabel">↑ Upload</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo size/position if logo uploaded -->
+      <div id="logoControls" style="display:none;padding:12px 18px;border-top:1px solid var(--border);background:var(--bg2);display:none;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <span class="f-lbl">Logo Size</span>
+          <div class="range-row"><input type="range" id="logoSize" min="20" max="160" value="80" step="1" oninput="drawAll();document.getElementById('logoSizeVal').textContent=this.value+'px';"><span class="range-val" id="logoSizeVal">80px</span></div>
+        </div>
+        <div>
+          <span class="f-lbl">Vertical Position</span>
+          <div class="range-row"><input type="range" id="logoY" min="-60" max="80" value="0" step="1" oninput="drawAll();document.getElementById('logoYVal').textContent=this.value;"><span class="range-val" id="logoYVal">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div class="panel">
+      <div class="panel-head"><div class="ph-icon"></div><h3>Your Design</h3></div>
+      <div class="panel-body">
+        <div class="spec-card" id="specCard">
+          <div class="spec-row"><span class="spec-key">Garment</span><span class="spec-val" id="specGarment">Football Jersey</span></div>
+          <div class="spec-row"><span class="spec-key">Pattern</span><span class="spec-val" id="specPattern">Solid</span></div>
+          <div class="spec-row"><span class="spec-key">Primary</span><span class="spec-val"><span class="spec-swatch" id="specSwatch1" style="background:#1A237E;"></span><span id="specC1">#1A237E</span></span></div>
+          <div class="spec-row"><span class="spec-key">Text Color</span><span class="spec-val"><span class="spec-swatch" id="specSwatch4" style="background:#FFFFFF;border:1px solid #ccc;"></span><span id="specC4">#FFFFFF</span></span></div>
+          <div class="spec-row"><span class="spec-key">Team Name</span><span class="spec-val" id="specName">YOUR TEAM</span></div>
+          <div class="spec-row"><span class="spec-key">Number</span><span class="spec-val" id="specNum">00</span></div>
+        </div>
+        <button class="quote-btn" onclick="doQuote()">Request This Design →</button>
+        <button class="save-btn" onclick="downloadDesign()">↓ Download Preview PNG</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div class="ph-icon"></div><h3>Quick Colorways</h3></div>
+      <div class="panel-body">
+        <div class="suggested-grid" id="sugGrid"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div class="ph-icon"></div><h3>Need Help?</h3></div>
+      <div class="panel-body">
+        <p style="font-size:13px;color:var(--body);line-height:1.6;margin-bottom:14px;">Our design team turns your preview into a professional print-ready mockup within 48 hours — free.</p>
+        <a href="mailto:orders@wearebanner.com" style="display:block;text-align:center;font-family:var(--ff);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);padding:10px;border:1px solid var(--blue);">Email Us Directly</a>
+        <p style="text-align:center;font-family:var(--ff);font-size:11px;letter-spacing:1px;color:var(--muted);margin-top:8px;">(704) 555-0000</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── STATE ──
+let garment='football', view='front', pattern='solid', uploadedLogo=null;
+const CV=document.getElementById('mainCanvas');
+const CX=CV.getContext('2d');
+
+// ── HELPERS ──
+function gc(id){return document.getElementById(id).value;}
+function vals(){return{c1:gc('c1'),c2:gc('c2'),c3:gc('c3'),c4:gc('c4'),name:(gc('tName')||'YOUR TEAM').toUpperCase().slice(0,14),num:gc('tNum')||'00'};}
+function hexToRgb(h){return{r:parseInt(h.slice(1,3),16),g:parseInt(h.slice(3,5),16),b:parseInt(h.slice(5,7),16)};}
+function adj(h,a){const{r,g,b}=hexToRgb(h);return'rgb('+Math.min(255,Math.max(0,r+a))+','+Math.min(255,Math.max(0,g+a))+','+Math.min(255,Math.max(0,b+a))+')';}
+function lum(h){const{r,g,b}=hexToRgb(h);return(0.299*r+0.587*g+0.114*b)/255;}
+
+// ── PATTERN FUNCTIONS ──
+function applyPattern(ctx,x,y,w,h,c1,c2,c3,pat){
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  if(pat==='solid'){ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);}
+  else if(pat==='gradient'){
+    const g=ctx.createLinearGradient(x,y,x,y+h);
+    g.addColorStop(0,c1);g.addColorStop(1,c3||adj(c1,-50));
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  }
+  else if(pat==='geo'){
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    ctx.fillStyle=c2;ctx.globalAlpha=.08;
+    for(let i=0;i<20;i++){for(let j=0;j<20;j++){
+      if((i+j)%3===0){ctx.fillRect(x+i*40,y+j*40,28,28);}
+    }}
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='lightning'){
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle=c3||c2;ctx.lineWidth=3;ctx.globalAlpha=.25;
+    for(let i=-w;i<w*2;i+=60){
+      ctx.beginPath();ctx.moveTo(x+i,y);
+      ctx.lineTo(x+i+30,y+h/2);ctx.lineTo(x+i,y+h);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='camo'){
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    const cols=[c1,adj(c1,20),adj(c1,-20),c3||adj(c1,40)];
+    for(let i=0;i<120;i++){
+      ctx.fillStyle=cols[i%cols.length];ctx.globalAlpha=.18;
+      const bx=x+Math.random()*w,by=y+Math.random()*h,bw=20+Math.random()*50,bh=15+Math.random()*35;
+      ctx.beginPath();ctx.ellipse(bx,by,bw,bh,Math.random()*Math.PI,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='stripes'){
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    ctx.fillStyle=c2;ctx.globalAlpha=.12;
+    for(let i=x;i<x+w;i+=28){ctx.fillRect(i,y,14,h);}
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='waves'){
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle=c2;ctx.lineWidth=3;ctx.globalAlpha=.1;
+    for(let wy=y+20;wy<y+h;wy+=24){
+      ctx.beginPath();ctx.moveTo(x,wy);
+      for(let wx=x;wx<x+w;wx+=20){ctx.quadraticCurveTo(wx+10,wy-10,wx+20,wy);}
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  else{ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);}
+  ctx.restore();
+}
+
+// ── JERSEY DRAW FOOTBALL ──
+function drawFootballJersey(ctx,ox,oy,sc,v,d){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+  const c1=d.c1,c2=d.c2,c3=d.c3,tc=d.c4;
+  const br=adj(c1,18),dk=adj(c1,-35);
+  // Shadow
+  ctx.shadowColor='rgba(0,0,0,0.18)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;
+  // Body with pattern
+  ctx.beginPath();
+  ctx.moveTo(55,60);ctx.lineTo(20,30);ctx.lineTo(0,80);ctx.lineTo(30,100);
+  ctx.lineTo(30,360);ctx.lineTo(250,360);ctx.lineTo(250,100);
+  ctx.lineTo(280,80);ctx.lineTo(260,30);ctx.lineTo(225,60);
+  ctx.quadraticCurveTo(200,75,180,75);ctx.lineTo(100,75);
+  ctx.quadraticCurveTo(80,75,55,60);ctx.closePath();
+  ctx.save();ctx.clip();
+  applyPattern(ctx,-10,0,310,380,c1,c2,c3,pattern);
+  ctx.restore();
+  ctx.shadowColor='transparent';
+  // Outline
+  ctx.beginPath();
+  ctx.moveTo(55,60);ctx.lineTo(20,30);ctx.lineTo(0,80);ctx.lineTo(30,100);
+  ctx.lineTo(30,360);ctx.lineTo(250,360);ctx.lineTo(250,100);
+  ctx.lineTo(280,80);ctx.lineTo(260,30);ctx.lineTo(225,60);
+  ctx.quadraticCurveTo(200,75,180,75);ctx.lineTo(100,75);
+  ctx.quadraticCurveTo(80,75,55,60);ctx.closePath();
+  ctx.strokeStyle=dk;ctx.lineWidth=1.5;ctx.stroke();
+  // Shoulder accent band
+  ctx.beginPath();ctx.moveTo(0,80);ctx.lineTo(30,100);ctx.lineTo(30,145);ctx.lineTo(0,125);ctx.closePath();
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.7;ctx.fill();ctx.globalAlpha=1;
+  ctx.beginPath();ctx.moveTo(280,80);ctx.lineTo(250,100);ctx.lineTo(250,145);ctx.lineTo(280,125);ctx.closePath();
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.7;ctx.fill();ctx.globalAlpha=1;
+  // Collar
+  ctx.beginPath();ctx.moveTo(100,75);ctx.lineTo(108,100);
+  ctx.quadraticCurveTo(140,118,172,100);ctx.lineTo(180,75);ctx.closePath();
+  ctx.fillStyle=dk;ctx.globalAlpha=.5;ctx.fill();ctx.globalAlpha=1;
+  ctx.beginPath();ctx.moveTo(100,75);ctx.quadraticCurveTo(140,106,180,75);
+  ctx.strokeStyle=c3||c2;ctx.lineWidth=2.5;ctx.stroke();
+  // Side stripes
+  ctx.fillStyle=c2;ctx.globalAlpha=.12;
+  ctx.fillRect(30,118,12,242);ctx.fillRect(238,118,12,242);ctx.globalAlpha=1;
+  // Number tabs
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.85;
+  ctx.beginPath();ctx.roundRect(22,59,24,18,2);ctx.fill();
+  ctx.beginPath();ctx.roundRect(234,59,24,18,2);ctx.fill();
+  ctx.globalAlpha=1;
+  ctx.fillStyle=lum(c3||c2)>.5?'#111':'#fff';
+  ctx.font='800 9px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+  ctx.fillText(d.num,34,72);ctx.fillText(d.num,246,72);
+
+  if(v==='front'){
+    // Team name
+    ctx.fillStyle=tc;ctx.font='900 22px "Barlow Condensed",sans-serif';
+    ctx.textAlign='center';ctx.letterSpacing='3px';ctx.fillText(d.name,140,152);
+    // Logo or placeholder
+    if(uploadedLogo){
+      const sz=parseInt(document.getElementById('logoSize')?.value||80);
+      const yo=parseInt(document.getElementById('logoY')?.value||0);
+      const asp=uploadedLogo.width/uploadedLogo.height;
+      const lw=asp>=1?sz:sz*asp, lh=asp>=1?sz/asp:sz;
+      // clip to jersey shape
+      ctx.save();
+      ctx.beginPath();ctx.moveTo(55,60);ctx.lineTo(20,30);ctx.lineTo(0,80);ctx.lineTo(30,100);
+      ctx.lineTo(30,360);ctx.lineTo(250,360);ctx.lineTo(250,100);ctx.lineTo(280,80);ctx.lineTo(260,30);ctx.lineTo(225,60);
+      ctx.quadraticCurveTo(200,75,180,75);ctx.lineTo(100,75);ctx.quadraticCurveTo(80,75,55,60);ctx.closePath();ctx.clip();
+      ctx.drawImage(uploadedLogo,140-lw/2,168+yo-lh/2,lw,lh);
+      ctx.restore();
+    } else {
+      ctx.fillStyle=tc;ctx.globalAlpha=.1;ctx.fillRect(100,162,80,44);ctx.globalAlpha=1;
+      ctx.fillStyle=tc;ctx.globalAlpha=.25;ctx.font='8px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('LOGO',140,188);ctx.globalAlpha=1;
+    }
+    // Number
+    ctx.save();ctx.font='900 92px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=6;ctx.lineJoin='round';ctx.strokeText(d.num,140,298);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,298);ctx.restore();
+  } else {
+    ctx.fillStyle=tc;ctx.globalAlpha=.5;ctx.font='700 15px "Barlow Condensed",sans-serif';
+    ctx.textAlign='center';ctx.fillText('LAST NAME',140,165);ctx.globalAlpha=1;
+    ctx.save();ctx.font='900 92px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=6;ctx.lineJoin='round';ctx.strokeText(d.num,140,298);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,298);ctx.restore();
+    ctx.fillStyle=tc;ctx.globalAlpha=.22;ctx.font='9px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('WEAREBANNER.COM',140,348);ctx.globalAlpha=1;
+  }
+  ctx.restore();
+}
+
+// ── BASKETBALL JERSEY ──
+function drawBasketball(ctx,ox,oy,sc,v,d){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+  const c1=d.c1,c2=d.c2,c3=d.c3,tc=d.c4;
+  const dk=adj(c1,-30);
+  ctx.shadowColor='rgba(0,0,0,0.15)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;
+  // Body (sleeveless)
+  ctx.beginPath();
+  ctx.moveTo(65,30);ctx.lineTo(40,15);ctx.lineTo(10,50);ctx.lineTo(35,70);
+  ctx.lineTo(35,370);ctx.lineTo(245,370);ctx.lineTo(245,70);ctx.lineTo(270,50);
+  ctx.lineTo(240,15);ctx.lineTo(215,30);
+  ctx.quadraticCurveTo(195,58,160,58);ctx.quadraticCurveTo(140,65,120,58);
+  ctx.quadraticCurveTo(85,58,65,30);ctx.closePath();
+  ctx.save();ctx.clip();applyPattern(ctx,0,0,280,390,c1,c2,c3,pattern);ctx.restore();
+  ctx.shadowColor='transparent';
+  ctx.strokeStyle=dk;ctx.lineWidth=1.5;ctx.beginPath();
+  ctx.moveTo(65,30);ctx.lineTo(40,15);ctx.lineTo(10,50);ctx.lineTo(35,70);
+  ctx.lineTo(35,370);ctx.lineTo(245,370);ctx.lineTo(245,70);ctx.lineTo(270,50);
+  ctx.lineTo(240,15);ctx.lineTo(215,30);
+  ctx.quadraticCurveTo(195,58,160,58);ctx.quadraticCurveTo(140,65,120,58);
+  ctx.quadraticCurveTo(85,58,65,30);ctx.closePath();ctx.stroke();
+  // Collar outline
+  ctx.beginPath();ctx.moveTo(65,30);ctx.quadraticCurveTo(85,58,120,58);
+  ctx.quadraticCurveTo(140,65,160,58);ctx.quadraticCurveTo(195,58,215,30);
+  ctx.strokeStyle=c3||c2;ctx.lineWidth=4;ctx.stroke();
+  // Armhole trim
+  ctx.beginPath();ctx.moveTo(40,15);ctx.lineTo(10,50);ctx.lineTo(35,70);
+  ctx.strokeStyle=c3||c2;ctx.lineWidth=4;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(240,15);ctx.lineTo(270,50);ctx.lineTo(245,70);
+  ctx.stroke();
+  // Side panels
+  ctx.fillStyle=c2;ctx.globalAlpha=.1;ctx.fillRect(35,70,18,300);ctx.fillRect(227,70,18,300);ctx.globalAlpha=1;
+  if(v==='front'){
+    // Team name script style
+    ctx.fillStyle=tc;ctx.font='italic 900 26px "Barlow Condensed",sans-serif';
+    ctx.textAlign='center';ctx.fillText(d.name,140,145);
+    if(uploadedLogo){
+      const sz=Math.min(parseInt(document.getElementById('logoSize')?.value||70),90);
+      const asp=uploadedLogo.width/uploadedLogo.height;
+      const lw=asp>=1?sz:sz*asp,lh=asp>=1?sz/asp:sz;
+      ctx.drawImage(uploadedLogo,140-lw/2,175-lh/2,lw,lh);
+    }
+    ctx.save();ctx.font='900 88px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=5;ctx.strokeText(d.num,140,295);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,295);ctx.restore();
+  } else {
+    ctx.fillStyle=tc;ctx.globalAlpha=.5;ctx.font='700 14px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('LAST NAME',140,160);ctx.globalAlpha=1;
+    ctx.save();ctx.font='900 88px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=5;ctx.strokeText(d.num,140,295);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,295);ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ── BASEBALL JERSEY ──
+function drawBaseball(ctx,ox,oy,sc,v,d){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+  const c1=d.c1,c2=d.c2,c3=d.c3,tc=d.c4;
+  const dk=adj(c1,-30);
+  ctx.shadowColor='rgba(0,0,0,0.15)';ctx.shadowBlur=16;ctx.shadowOffsetY=6;
+  // Body
+  ctx.beginPath();
+  ctx.moveTo(60,55);ctx.lineTo(25,25);ctx.lineTo(0,85);ctx.lineTo(32,105);
+  ctx.lineTo(32,370);ctx.lineTo(248,370);ctx.lineTo(248,105);ctx.lineTo(280,85);
+  ctx.lineTo(255,25);ctx.lineTo(220,55);
+  ctx.quadraticCurveTo(200,72,180,72);ctx.lineTo(160,72);ctx.lineTo(140,72);ctx.lineTo(120,72);
+  ctx.quadraticCurveTo(100,72,60,55);ctx.closePath();
+  ctx.save();ctx.clip();applyPattern(ctx,0,0,290,390,c1,c2,c3,pattern);ctx.restore();
+  ctx.shadowColor='transparent';
+  ctx.beginPath();ctx.moveTo(60,55);ctx.lineTo(25,25);ctx.lineTo(0,85);ctx.lineTo(32,105);
+  ctx.lineTo(32,370);ctx.lineTo(248,370);ctx.lineTo(248,105);ctx.lineTo(280,85);
+  ctx.lineTo(255,25);ctx.lineTo(220,55);ctx.quadraticCurveTo(200,72,180,72);ctx.lineTo(140,72);ctx.quadraticCurveTo(100,72,60,55);ctx.closePath();
+  ctx.strokeStyle=dk;ctx.lineWidth=1.5;ctx.stroke();
+  // Button placket
+  ctx.strokeStyle=c3||c2;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(140,72);ctx.lineTo(140,370);ctx.stroke();
+  const btnY=[110,160,210,260,310,355];
+  btnY.forEach(by=>{ctx.fillStyle=c3||c2;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(140,by,5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+  // Collar
+  ctx.beginPath();ctx.moveTo(100,72);ctx.quadraticCurveTo(120,90,140,95);ctx.quadraticCurveTo(160,90,180,72);
+  ctx.strokeStyle=c3||c2;ctx.lineWidth=3;ctx.stroke();
+  if(v==='front'){
+    ctx.save();ctx.font='italic 900 24px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillStyle=tc;
+    ctx.fillText(d.name,140,148);
+    ctx.font='700 12px "Barlow Condensed",sans-serif';ctx.fillStyle=c3||c2;ctx.globalAlpha=.7;
+    ctx.beginPath();ctx.moveTo(100,155);ctx.lineTo(140,162);ctx.lineTo(180,155);ctx.stroke();ctx.globalAlpha=1;
+    ctx.restore();
+    ctx.save();ctx.font='900 82px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=5;ctx.strokeText(d.num,140,280);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,280);ctx.restore();
+  } else {
+    ctx.fillStyle=tc;ctx.globalAlpha=.5;ctx.font='700 14px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('LAST NAME',140,155);ctx.globalAlpha=1;
+    ctx.save();ctx.font='900 82px "Barlow Condensed",sans-serif';ctx.textAlign='center';
+    ctx.strokeStyle=c1;ctx.lineWidth=5;ctx.strokeText(d.num,140,280);
+    ctx.fillStyle=tc;ctx.fillText(d.num,140,280);ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ── VARSITY JACKET ──
+function drawJacket(ctx,ox,oy,sc,v,d){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+  const c1=d.c1,c2=d.c2,c3=d.c3,tc=d.c4;
+  const dk=adj(c1,-30),br=adj(c1,20);
+  // Sleeves (c2 - usually satin)
+  ctx.shadowColor='rgba(0,0,0,0.18)';ctx.shadowBlur=20;ctx.shadowOffsetY=8;
+  ctx.fillStyle=c2;
+  ctx.beginPath();ctx.moveTo(25,75);ctx.lineTo(65,105);ctx.lineTo(65,290);ctx.lineTo(5,265);ctx.lineTo(0,110);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(395,75);ctx.lineTo(355,105);ctx.lineTo(355,290);ctx.lineTo(415,265);ctx.lineTo(420,110);ctx.closePath();ctx.fill();
+  ctx.shadowColor='transparent';
+  // Body
+  ctx.beginPath();
+  ctx.moveTo(95,55);ctx.lineTo(60,20);ctx.lineTo(25,75);ctx.lineTo(65,105);
+  ctx.lineTo(65,400);ctx.lineTo(355,400);ctx.lineTo(355,105);ctx.lineTo(395,75);
+  ctx.lineTo(360,20);ctx.lineTo(325,55);ctx.quadraticCurveTo(300,70,210,70);ctx.quadraticCurveTo(120,70,95,55);ctx.closePath();
+  ctx.save();ctx.clip();applyPattern(ctx,60,0,310,410,c1,c2,c3,pattern);ctx.restore();
+  // Collar (ribbed band)
+  ctx.fillStyle=c2;
+  ctx.beginPath();ctx.moveTo(150,70);ctx.quadraticCurveTo(210,105,270,70);ctx.lineTo(280,50);ctx.quadraticCurveTo(210,90,140,50);ctx.closePath();ctx.fill();
+  // Collar stripes
+  ctx.strokeStyle=c1;ctx.lineWidth=2;ctx.globalAlpha=.3;
+  [0,5,10].forEach(o=>{ctx.beginPath();ctx.moveTo(155+o*2,68-o);ctx.quadraticCurveTo(210,98-o,265-o*2,68-o);ctx.stroke();});
+  ctx.globalAlpha=1;
+  // Cuffs (ribbed)
+  [65,355].forEach((sx,i)=>{
+    ctx.fillStyle=c2;ctx.fillRect(i===0?3:sx-8,258,70,32);
+    ctx.strokeStyle=c1;ctx.lineWidth=1.5;ctx.globalAlpha=.25;
+    [0,5,10,15].forEach(s=>{ctx.beginPath();ctx.moveTo(i===0?3:sx-8,261+s);ctx.lineTo(i===0?73:sx+62,261+s);ctx.stroke();});
+    ctx.globalAlpha=1;
+  });
+  // Waistband (ribbed)
+  ctx.fillStyle=c2;ctx.fillRect(65,380,290,20);
+  ctx.strokeStyle=c1;ctx.lineWidth=1.5;ctx.globalAlpha=.2;
+  [0,5,10,15].forEach(s=>{ctx.beginPath();ctx.moveTo(65,382+s);ctx.lineTo(355,382+s);ctx.stroke();});
+  ctx.globalAlpha=1;
+  // Button placket
+  ctx.strokeStyle=dk;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(210,70);ctx.lineTo(210,400);ctx.stroke();
+  [115,160,210,260,310,360].forEach(by=>{ctx.fillStyle=c2;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(210,by,5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+  // Body outline
+  ctx.beginPath();ctx.moveTo(95,55);ctx.lineTo(60,20);ctx.lineTo(25,75);ctx.lineTo(65,105);
+  ctx.lineTo(65,400);ctx.lineTo(355,400);ctx.lineTo(355,105);ctx.lineTo(395,75);ctx.lineTo(360,20);ctx.lineTo(325,55);
+  ctx.quadraticCurveTo(300,70,210,70);ctx.quadraticCurveTo(120,70,95,55);ctx.closePath();
+  ctx.strokeStyle=dk;ctx.lineWidth=2;ctx.stroke();
+  // Chest patch (left side)
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.9;
+  ctx.beginPath();ctx.roundRect(80,120,68,76,4);ctx.fill();ctx.globalAlpha=1;
+  ctx.fillStyle=lum(c3||c2)>.5?c1:'#fff';ctx.font='900 42px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(d.name.slice(0,1),114,175);
+  if(v==='front'){
+    // Org name
+    ctx.fillStyle=tc;ctx.font='900 20px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(d.name,240,155);
+    if(uploadedLogo){
+      const sz=parseInt(document.getElementById('logoSize')?.value||70);
+      const asp=uploadedLogo.width/uploadedLogo.height;
+      const lw=asp>=1?sz:sz*asp,lh=asp>=1?sz/asp:sz;
+      ctx.drawImage(uploadedLogo,240-lw/2,190-lh/2,lw,lh);
+    }
+  } else {
+    // Back: large name + artwork area
+    ctx.fillStyle=tc;ctx.font='900 32px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(d.name,210,155);
+    ctx.fillStyle=tc;ctx.globalAlpha=.08;ctx.fillRect(110,170,200,160);ctx.globalAlpha=1;
+    if(uploadedLogo){
+      const sz=parseInt(document.getElementById('logoSize')?.value||120);
+      const asp=uploadedLogo.width/uploadedLogo.height;
+      const lw=asp>=1?sz:sz*asp,lh=asp>=1?sz/asp:sz;
+      ctx.drawImage(uploadedLogo,210-lw/2,255-lh/2,lw,lh);
+    } else {
+      ctx.fillStyle=tc;ctx.globalAlpha=.2;ctx.font='10px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('ARTWORK / LOGO HERE',210,255);ctx.globalAlpha=1;
+    }
+  }
+  ctx.restore();
+}
+
+// ── DRAW PANTS (for fullset) ──
+function drawPants(ctx,ox,oy,sc,d){
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
+  const c1=d.c1,c2=d.c2,c3=d.c3;
+  // Waistband
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.9;ctx.beginPath();ctx.roundRect(0,0,240,30,3);ctx.fill();ctx.globalAlpha=1;
+  ctx.fillStyle=lum(c3||c2)>.5?'#111':'#fff';ctx.font='800 12px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(d.name,120,20);
+  // Left leg
+  ctx.save();ctx.beginPath();ctx.roundRect(0,30,110,280,6);ctx.clip();
+  applyPattern(ctx,0,30,110,280,c1,c2,c3,pattern);ctx.restore();
+  ctx.strokeStyle=adj(c1,-30);ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(0,30,110,280,6);ctx.stroke();
+  // Right leg
+  ctx.save();ctx.beginPath();ctx.roundRect(130,30,110,280,6);ctx.clip();
+  applyPattern(ctx,130,30,110,280,c1,c2,c3,pattern);ctx.restore();
+  ctx.beginPath();ctx.roundRect(130,30,110,280,6);ctx.stroke();
+  // Side stripes
+  ctx.fillStyle=c2;ctx.globalAlpha=.22;
+  ctx.fillRect(10,30,10,280);ctx.fillRect(25,30,4,280);
+  ctx.fillRect(216,30,10,280);ctx.fillRect(210,30,4,280);
+  ctx.globalAlpha=1;
+  // Number on leg
+  ctx.fillStyle=c3||c2;ctx.globalAlpha=.25;ctx.font='900 38px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(d.num,55,195);ctx.globalAlpha=1;
+  ctx.restore();
+}
+
+// ── MAIN DRAW ──
+function drawAll(){
+  const d=vals();
+  CX.clearRect(0,0,CV.width,CV.height);
+  // Subtle background
+  CX.fillStyle='#F0F2F5';CX.fillRect(0,0,CV.width,CV.height);
+
+  if(view==='front'||view==='back'){
+    const isBack=view==='back';
+    if(garment==='football') drawFootballJersey(CX,120,10,1,isBack?'back':'front',d);
+    else if(garment==='basketball') drawBasketball(CX,130,5,1,isBack?'back':'front',d);
+    else if(garment==='baseball') drawBaseball(CX,120,8,1,isBack?'back':'front',d);
+    else drawJacket(CX,130,10,.85,isBack?'back':'front',d);
+  }
+  else if(view==='both'){
+    // Back left, Front right
+    if(garment==='football'){
+      CX.save();CX.scale(.72,.72);drawFootballJersey(CX,15,30,1,'back',d);CX.restore();
+      CX.save();CX.translate(330,0);CX.scale(.72,.72);drawFootballJersey(CX,40,30,1,'front',d);CX.restore();
+    } else if(garment==='basketball'){
+      CX.save();CX.scale(.72,.72);drawBasketball(CX,20,20,1,'back',d);CX.restore();
+      CX.save();CX.translate(330,0);CX.scale(.72,.72);drawBasketball(CX,40,20,1,'front',d);CX.restore();
+    } else if(garment==='baseball'){
+      CX.save();CX.scale(.72,.72);drawBaseball(CX,15,20,1,'back',d);CX.restore();
+      CX.save();CX.translate(330,0);CX.scale(.72,.72);drawBaseball(CX,35,20,1,'front',d);CX.restore();
+    } else {
+      CX.save();CX.scale(.68,.68);drawJacket(CX,10,20,.85,'back',d);CX.restore();
+      CX.save();CX.translate(330,0);CX.scale(.68,.68);drawJacket(CX,30,20,.85,'front',d);CX.restore();
+    }
+    // Labels
+    CX.fillStyle='rgba(0,0,0,.35)';CX.font='700 11px "Barlow Condensed",sans-serif';CX.textAlign='center';
+    CX.letterSpacing='3px';CX.fillText('BACK',175,480);CX.fillText('FRONT',520,480);
+  }
+  else if(view==='fullset'){
+    if(garment==='jacket'){
+      CX.save();CX.scale(.68,.68);drawJacket(CX,10,20,.85,'front',d);CX.restore();
+    } else {
+      CX.save();CX.scale(.72,.72);
+      if(garment==='football') drawFootballJersey(CX,10,20,1,'front',d);
+      else if(garment==='basketball') drawBasketball(CX,15,15,1,'front',d);
+      else drawBaseball(CX,12,18,1,'front',d);
+      CX.restore();
+      CX.save();CX.translate(310,10);CX.scale(.72,.72);drawPants(CX,20,30,1,d);CX.restore();
+    }
+  }
+  updateSpecs(d);
+}
+
+// ── UPDATE SPECS ──
+function updateSpecs(d){
+  document.getElementById('specGarment').textContent=garment.charAt(0).toUpperCase()+garment.slice(1)+' Jersey';
+  document.getElementById('specPattern').textContent=pattern.charAt(0).toUpperCase()+pattern.slice(1);
+  document.getElementById('specSwatch1').style.background=d.c1;
+  document.getElementById('specSwatch4').style.background=d.c4;
+  document.getElementById('specC1').textContent=d.c1.toUpperCase();
+  document.getElementById('specC4').textContent=d.c4.toUpperCase();
+  document.getElementById('specName').textContent=d.name;
+  document.getElementById('specNum').textContent=d.num;
+}
+
+// ── SETTERS ──
+function setGarment(g,btn){garment=g;document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
+function setView(v,btn){view=v;document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
+function setPat(p,btn){pattern=p;document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
+
+// ── AI VIBE GENERATOR ──
+function setVibe(txt){document.getElementById('vibeInput').value=txt;}
+
+async function generateDesign(){
+  const vibe=document.getElementById('vibeInput').value.trim();
+  if(!vibe){document.getElementById('vibeInput').focus();return;}
+  const btn=document.getElementById('genBtn');
+  btn.classList.add('loading');btn.textContent='✦ Reading your vibe...';
+  const res=document.getElementById('aiResult');
+  res.style.display='none';
+  try{
+    const resp=await fetch('/.netlify/functions/ai-design',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({vibe})
+    });
+    if(!resp.ok) throw new Error('Function error: '+resp.status);
+    const design=await resp.json();
+    // Apply
+    document.getElementById('c1').value=design.c1;
+    document.getElementById('c2').value=design.c2;
+    document.getElementById('c3').value=design.c3;
+    document.getElementById('c4').value=design.c4;
+    if(design.name) document.getElementById('tName').value=design.name;
+    // Set pattern
+    if(design.pattern){
+      pattern=design.pattern;
+      document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));
+      const pats=['solid','gradient','geo','lightning','camo','stripes','waves','clean'];
+      const idx=pats.indexOf(design.pattern);
+      if(idx>=0) document.querySelectorAll('.pat-btn')[idx].classList.add('on');
+    }
+    res.style.display='block';
+    res.innerHTML=`<p><strong>Design generated:</strong> ${design.summary||'Your custom design is ready.'}</p>`;
+    drawAll();
+  }catch(e){
+    res.style.display='block';
+    res.innerHTML=`<p style="color:#ff6b6b;">Couldn't connect to AI — applying a preset based on your vibe instead.</p>`;
+    applyVibeLocally(vibe);
+  }
+  btn.classList.remove('loading');btn.innerHTML='<span>✦</span> Generate My Design';
+}
+
+function applyVibeLocally(vibe){
+  const v=vibe.toLowerCase();
+  let c1='#0A0A0A',c2='#FFFFFF',c3='#C9A84C',c4='#FFFFFF',pat='solid';
+  if(v.includes('gold')||v.includes('elite')){c1='#0A0A0A';c3='#C9A84C';pat='solid';}
+  if(v.includes('purple')||v.includes('royal')){c1='#3A0CA3';c3='#FFD700';pat='geo';}
+  if(v.includes('red')||v.includes('fire')||v.includes('aggressive')){c1='#C0392B';c3='#F39C12';pat='lightning';}
+  if(v.includes('navy')||v.includes('classic')){c1='#1A237E';c2='#FFFFFF';pat='solid';}
+  if(v.includes('white')||v.includes('clean')||v.includes('ice')){c1='#FFFFFF';c2='#0F52FF';c4='#0F52FF';pat='clean';}
+  if(v.includes('green')||v.includes('forest')){c1='#1B5E20';c3='#FFD700';pat='solid';}
+  if(v.includes('stealth')||v.includes('camo')){c1='#263238';c3='#455A64';pat='camo';}
+  document.getElementById('c1').value=c1;document.getElementById('c2').value=c2;
+  document.getElementById('c3').value=c3;document.getElementById('c4').value=c4;
+  pattern=pat;document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));
+  const pats=['solid','gradient','geo','lightning','camo','stripes','waves','clean'];
+  const idx=pats.indexOf(pat);if(idx>=0)document.querySelectorAll('.pat-btn')[idx].classList.add('on');
+  drawAll();
+}
+
+// ── COLOR EXTRACTOR ──
+function extractColors(e){
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.getElementById('colorCanvas');
+      c.width=img.width;c.height=img.height;
+      const cx2=c.getContext('2d');cx2.drawImage(img,0,0);
+      const data=cx2.getImageData(0,0,img.width,img.height).data;
+      // Sample colors
+      const buckets={};
+      for(let i=0;i<data.length;i+=16){
+        const r=Math.round(data[i]/32)*32,g=Math.round(data[i+1]/32)*32,b=Math.round(data[i+2]/32)*32,a=data[i+3];
+        if(a<128)continue;
+        // Skip near-white and near-black
+        if(r>230&&g>230&&b>230)continue;
+        if(r<20&&g<20&&b<20)continue;
+        const key=`${r},${g},${b}`;
+        buckets[key]=(buckets[key]||0)+1;
+      }
+      const sorted=Object.entries(buckets).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      const container=document.getElementById('colorChips');
+      container.innerHTML='';
+      sorted.forEach(([key])=>{
+        const[r,g,b]=key.split(',').map(Number);
+        const hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+        const wrap=document.createElement('div');wrap.style.textAlign='center';
+        const chip=document.createElement('div');chip.className='color-chip';chip.style.background=hex;
+        chip.title=hex;
+        chip.onclick=()=>{
+          document.querySelectorAll('.color-chip').forEach(c=>c.classList.remove('selected'));
+          chip.classList.add('selected');
+          // Apply to primary
+          document.getElementById('c1').value=hex;
+          // Auto pick text color
+          const l=lum(hex);
+          document.getElementById('c4').value=l>.5?'#111111':'#FFFFFF';
+          drawAll();
+        };
+        const lbl=document.createElement('div');lbl.className='chip-label';lbl.textContent=hex.toUpperCase();
+        wrap.appendChild(chip);wrap.appendChild(lbl);container.appendChild(wrap);
+      });
+      document.getElementById('extractedColors').style.display='block';
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+// ── LOGO UPLOAD ──
+function handleLogoUpload(e){
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      uploadedLogo=img;
+      document.getElementById('logoFileLabel').textContent='✓ '+f.name.slice(0,12);
+      const lc=document.getElementById('logoControls');
+      lc.style.display='grid';
+      drawAll();
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+// ── SUGGESTED COLORWAYS ──
+const colorways=[
+  {name:'Black Gold',c1:'#0A0A0A',c2:'#fff',c3:'#C9A84C',c4:'#C9A84C'},
+  {name:'Navy White',c1:'#1A237E',c2:'#fff',c3:'#fff',c4:'#fff'},
+  {name:'Crimson',c1:'#B71C1C',c2:'#fff',c3:'#FFD600',c4:'#fff'},
+  {name:'Purple Gold',c1:'#4A148C',c2:'#fff',c3:'#FFD600',c4:'#FFD600'},
+  {name:'Forest',c1:'#1B5E20',c2:'#fff',c3:'#FFD600',c4:'#fff'},
+  {name:'Royal Blue',c1:'#0F52FF',c2:'#fff',c3:'#fff',c4:'#fff'},
+  {name:'Stealth',c1:'#263238',c2:'#607D8B',c3:'#90A4AE',c4:'#ECEFF1'},
+  {name:'Orange',c1:'#E65100',c2:'#fff',c3:'#fff',c4:'#fff'},
+];
+
+function buildSuggested(){
+  const grid=document.getElementById('sugGrid');
+  colorways.forEach(cw=>{
+    const card=document.createElement('div');card.className='sug-card';
+    card.onclick=()=>{
+      document.getElementById('c1').value=cw.c1;document.getElementById('c2').value=cw.c2;
+      document.getElementById('c3').value=cw.c3;document.getElementById('c4').value=cw.c4;
+      drawAll();
+    };
+    const sw=document.createElement('div');sw.className='sug-swatch';
+    sw.style.background=`linear-gradient(135deg,${cw.c1} 60%,${cw.c3} 60%)`;
+    const nm=document.createElement('div');nm.className='sug-name';nm.textContent=cw.name;
+    card.appendChild(sw);card.appendChild(nm);grid.appendChild(card);
+  });
+}
+
+// ── DOWNLOAD ──
+function downloadDesign(){
+  const link=document.createElement('a');
+  link.download='wearebanner-design.png';
+  link.href=CV.toDataURL('image/png');
+  link.click();
+}
+
+// ── QUOTE ──
+function doQuote(){
+  const d=vals();
+  const sub=encodeURIComponent(`Design Studio Quote — ${d.name}`);
+  const body=encodeURIComponent(`Hi Wear The Banner,\n\nI designed my uniform in the Design Studio:\n\nGarment: ${garment}\nTeam: ${d.name}\nNumber: ${d.num}\nPattern: ${pattern}\nPrimary Color: ${d.c1}\nText Color: ${d.c4}\n\nPlease send me a professional mockup and pricing!\n\nThank you`);
+  window.location.href=`mailto:orders@wearebanner.com?subject=${sub}&body=${body}`;
+}
+
+// ── DRAG DROP LOGO ──
+const ez=document.getElementById('extractZone');
+ez.addEventListener('dragover',e=>{e.preventDefault();ez.classList.add('over');});
+ez.addEventListener('dragleave',()=>ez.classList.remove('over'));
+ez.addEventListener('drop',e=>{
+  e.preventDefault();ez.classList.remove('over');
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image/')){document.getElementById('logoExtract').files=e.dataTransfer.files;extractColors({target:{files:e.dataTransfer.files}});}
+});
+
+// ── INIT ──
+buildSuggested();
+drawAll();
+</script>
+</body>
+</html>
