@@ -229,12 +229,14 @@ canvas{display:block;max-width:100%;}
       <div class="ai-section-label">AI Design Generator</div>
       <textarea class="ai-textarea" id="vibeInput" placeholder="Describe your uniform... e.g. 'all black stealth with gold numbers, aggressive geometric pattern on the shoulders'"></textarea>
       <div class="ai-examples">
-        <span class="ai-chip" onclick="setVibe('all black with gold trim, clean and elite')">Black & Gold Elite</span>
-        <span class="ai-chip" onclick="setVibe('purple and gold like royalty, bold and intimidating')">Purple Royalty</span>
-        <span class="ai-chip" onclick="setVibe('fire red with white, fast and aggressive energy')">Red Fire</span>
-        <span class="ai-chip" onclick="setVibe('navy blue classic look, old school varsity feel')">Classic Navy</span>
-        <span class="ai-chip" onclick="setVibe('all white clean with sky blue accents, fresh and crisp')">Clean Ice</span>
-        <span class="ai-chip" onclick="setVibe('forest green with gold, championship winning energy')">Forest Gold</span>
+        <span class="ai-chip" onclick="setVibe('Lakers vibes')">Lakers</span>
+        <span class="ai-chip" onclick="setVibe('4th of July')">4th of July</span>
+        <span class="ai-chip" onclick="setVibe('Miami Vice')">Miami Vice</span>
+        <span class="ai-chip" onclick="setVibe('carbon fiber drip')">Carbon Drip</span>
+        <span class="ai-chip" onclick="setVibe('fire and ice')">Fire & Ice</span>
+        <span class="ai-chip" onclick="setVibe('chrome stealth')">Chrome Stealth</span>
+        <span class="ai-chip" onclick="setVibe('galaxy space vibes')">Galaxy</span>
+        <span class="ai-chip" onclick="setVibe('all black with gold trim, clean and elite')">Black &amp; Gold</span>
       </div>
       <button class="ai-gen-btn" id="genBtn" onclick="generateDesign()">
         <span>✦</span> Generate My Design
@@ -273,14 +275,22 @@ canvas{display:block;max-width:100%;}
         <div class="f-row">
           <span class="f-lbl">Pattern / Style</span>
           <div class="pattern-grid" id="patternGrid">
-            <button class="pat-btn on" onclick="setPat('solid',this)" title="Solid">◼</button>
-            <button class="pat-btn" onclick="setPat('gradient',this)" title="Gradient">▦</button>
-            <button class="pat-btn" onclick="setPat('geo',this)" title="Geometric">◆</button>
-            <button class="pat-btn" onclick="setPat('lightning',this)" title="Lightning">⚡</button>
-            <button class="pat-btn" onclick="setPat('camo',this)" title="Camo">🌿</button>
-            <button class="pat-btn" onclick="setPat('stripes',this)" title="Stripes">☰</button>
-            <button class="pat-btn" onclick="setPat('waves',this)" title="Waves">〜</button>
-            <button class="pat-btn" onclick="setPat('clean',this)" title="Clean">○</button>
+            <button class="pat-btn on" data-pat="solid" onclick="setPat('solid',this)" title="Solid">◼</button>
+            <button class="pat-btn" data-pat="gradient" onclick="setPat('gradient',this)" title="Gradient">▦</button>
+            <button class="pat-btn" data-pat="gradient2" onclick="setPat('gradient2',this)" title="Two-Tone Gradient">◧</button>
+            <button class="pat-btn" data-pat="geo" onclick="setPat('geo',this)" title="Geometric">◆</button>
+            <button class="pat-btn" data-pat="lightning" onclick="setPat('lightning',this)" title="Lightning">⚡</button>
+            <button class="pat-btn" data-pat="camo" onclick="setPat('camo',this)" title="Camo">🌿</button>
+            <button class="pat-btn" data-pat="stripes" onclick="setPat('stripes',this)" title="Stripes">☰</button>
+            <button class="pat-btn" data-pat="waves" onclick="setPat('waves',this)" title="Waves">〜</button>
+            <button class="pat-btn" data-pat="clean" onclick="setPat('clean',this)" title="Clean">○</button>
+            <button class="pat-btn" data-pat="flames" onclick="setPat('flames',this)" title="Flames">🔥</button>
+            <button class="pat-btn" data-pat="chrome" onclick="setPat('chrome',this)" title="Chrome">◑</button>
+            <button class="pat-btn" data-pat="checker" onclick="setPat('checker',this)" title="Checkerboard">▩</button>
+            <button class="pat-btn" data-pat="carbon" onclick="setPat('carbon',this)" title="Carbon Fiber">⊞</button>
+            <button class="pat-btn" data-pat="tiedye" onclick="setPat('tiedye',this)" title="Tie Dye">🌀</button>
+            <button class="pat-btn" data-pat="splatter" onclick="setPat('splatter',this)" title="Splatter">✺</button>
+            <button class="pat-btn" data-pat="fade" onclick="setPat('fade',this)" title="Fade">◐</button>
           </div>
         </div>
       </div>
@@ -399,6 +409,8 @@ canvas{display:block;max-width:100%;}
 <script>
 // ── STATE ──
 let garment='football', view='front', pattern='solid', uploadedLogo=null;
+// every pattern the tool knows how to render (order = swatch grid order)
+const PATTERNS=['solid','gradient','gradient2','geo','lightning','camo','stripes','waves','clean','flames','chrome','checker','carbon','tiedye','splatter','fade'];
 const CV=document.getElementById('mainCanvas');
 const CX=CV.getContext('2d');
 
@@ -460,6 +472,112 @@ function applyPattern(ctx,x,y,w,h,c1,c2,c3,pat){
       ctx.stroke();
     }
     ctx.globalAlpha=1;
+  }
+  else if(pat==='gradient2'){
+    // true two-tone diagonal gradient using c1 AND c3 (not a darkened c1)
+    const g=ctx.createLinearGradient(x,y,x+w,y+h);
+    g.addColorStop(0,c1);g.addColorStop(1,c3||c2);
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  }
+  else if(pat==='flames'){
+    // orange/red flame tongues rising from the bottom (deterministic so it doesn't flicker)
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    const g=ctx.createLinearGradient(0,y+h,0,y+h*0.25);
+    g.addColorStop(0,'#FFC400');g.addColorStop(.35,'#FF6A00');
+    g.addColorStop(.7,'#E01E0F');g.addColorStop(1,'rgba(150,8,0,0)');
+    ctx.fillStyle=g;
+    const n=Math.max(6,Math.ceil(w/26));
+    for(let i=0;i<=n;i++){
+      const fx=x+(i/n)*w, fw=20+((i*37)%17)+8;
+      const peak=y+h*(0.30+((i*53)%30)/100);
+      ctx.beginPath();ctx.moveTo(fx-fw/2,y+h);
+      ctx.quadraticCurveTo(fx-fw*0.30,y+h*0.62,fx-fw*0.10,peak+16);
+      ctx.quadraticCurveTo(fx,peak-14,fx+fw*0.10,peak+16);
+      ctx.quadraticCurveTo(fx+fw*0.30,y+h*0.62,fx+fw/2,y+h);
+      ctx.closePath();ctx.globalAlpha=.85;ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='chrome'){
+    // brushed silver metallic sheen with highlight streaks
+    const g=ctx.createLinearGradient(x,y,x,y+h);
+    g.addColorStop(0,'#8A8F98');g.addColorStop(.22,'#EDF1F6');g.addColorStop(.42,'#AEB4BD');
+    g.addColorStop(.55,'#5B6068');g.addColorStop(.72,'#D2D7DD');g.addColorStop(1,'#7C828B');
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='#FFFFFF';
+    for(let i=0;i<7;i++){
+      ctx.globalAlpha=.10+(i%3)*.10;ctx.lineWidth=1+(i%3);
+      const sx=x+((i*97)%Math.max(1,Math.round(w)));
+      ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(sx+34,y+h);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='checker'){
+    // checkerboard with c1/c2 — change `cells` to adjust square size
+    const cells=9, size=Math.max(18,Math.round(w/cells));
+    for(let gy=0;gy*size<h;gy++){
+      for(let gx=0;gx*size<w;gx++){
+        ctx.fillStyle=((gx+gy)%2===0)?c1:(c2||'#fff');
+        ctx.fillRect(x+gx*size,y+gy*size,size,size);
+      }
+    }
+  }
+  else if(pat==='carbon'){
+    // carbon-fiber twill weave: alternating diagonal tiles give it depth
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    const cell=10;
+    for(let gy=0;gy*cell<h;gy++){
+      for(let gx=0;gx*cell<w;gx++){
+        const cx0=x+gx*cell, cy0=y+gy*cell;
+        const g=ctx.createLinearGradient(cx0,cy0,cx0+cell,cy0+cell);
+        if((gx+gy)%2===0){g.addColorStop(0,adj(c1,30));g.addColorStop(1,adj(c1,-22));}
+        else{g.addColorStop(0,adj(c1,-22));g.addColorStop(1,adj(c1,30));}
+        ctx.fillStyle=g;ctx.fillRect(cx0,cy0,cell,cell);
+      }
+    }
+    ctx.strokeStyle='rgba(0,0,0,.22)';ctx.lineWidth=1;
+    for(let gx=0;gx*cell<=w;gx++){ctx.beginPath();ctx.moveTo(x+gx*cell,y);ctx.lineTo(x+gx*cell,y+h);ctx.stroke();}
+    for(let gy=0;gy*cell<=h;gy++){ctx.beginPath();ctx.moveTo(x,y+gy*cell);ctx.lineTo(x+w,y+gy*cell);ctx.stroke();}
+  }
+  else if(pat==='tiedye'){
+    // concentric multi-color ring bursts
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    const palette=[c2||'#fff',c3||adj(c1,60),adj(c1,70),c1,adj(c3||c1,-30)];
+    const bursts=[[x+w*0.30,y+h*0.30],[x+w*0.72,y+h*0.55],[x+w*0.45,y+h*0.82]];
+    const maxR=Math.max(w,h)*0.65;
+    ctx.globalAlpha=.55;
+    bursts.forEach((b,bi)=>{
+      for(let r=maxR;r>0;r-=14){
+        ctx.beginPath();ctx.arc(b[0],b[1],r,0,Math.PI*2);
+        ctx.fillStyle=palette[Math.floor(r/14+bi)%palette.length];ctx.fill();
+      }
+    });
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='splatter'){
+    // urban paint splatter (seeded RNG so it's stable across redraws)
+    ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);
+    const cols=[c2||'#fff',c3||adj(c1,60),adj(c1,80),adj(c3||c1,40)];
+    let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+    for(let i=0;i<80;i++){
+      ctx.fillStyle=cols[i%cols.length];ctx.globalAlpha=.45+rnd()*.45;
+      const px=x+rnd()*w, py=y+rnd()*h, rr=2+rnd()*13;
+      ctx.beginPath();ctx.arc(px,py,rr,0,Math.PI*2);ctx.fill();
+      for(let dts=0;dts<3;dts++){
+        const a=rnd()*Math.PI*2, dist=rr+4+rnd()*16;
+        ctx.beginPath();ctx.arc(px+Math.cos(a)*dist,py+Math.sin(a)*dist,1+rnd()*3,0,Math.PI*2);ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  else if(pat==='fade'){
+    // solid c1 up top fading to a clean c2 reveal at the bottom
+    ctx.fillStyle=c2||'#fff';ctx.fillRect(x,y,w,h);
+    const o=hexToRgb(c1);
+    const g=ctx.createLinearGradient(x,y,x,y+h);
+    g.addColorStop(0,c1);g.addColorStop(.5,c1);
+    g.addColorStop(1,'rgba('+o.r+','+o.g+','+o.b+',0)');
+    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
   }
   else{ctx.fillStyle=c1;ctx.fillRect(x,y,w,h);}
   ctx.restore();
@@ -809,7 +927,13 @@ function updateSpecs(d){
 // ── SETTERS ──
 function setGarment(g,btn){garment=g;document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
 function setView(v,btn){view=v;document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
-function setPat(p,btn){pattern=p;document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawAll();}
+function setPat(p,btn){pattern=p;syncPatternButton(p);drawAll();}
+// highlight the swatch button that matches a pattern name (used by manual + AI + local paths)
+function syncPatternButton(p){
+  document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));
+  const b=document.querySelector('.pat-btn[data-pat="'+p+'"]');
+  if(b)b.classList.add('on');
+}
 
 // ── AI VIBE GENERATOR ──
 function setVibe(txt){document.getElementById('vibeInput').value=txt;}
@@ -835,41 +959,139 @@ async function generateDesign(){
     document.getElementById('c3').value=design.c3;
     document.getElementById('c4').value=design.c4;
     if(design.name) document.getElementById('tName').value=design.name;
-    // Set pattern
+    // Set pattern (validate against known patterns, then sync the matching swatch)
     if(design.pattern){
-      pattern=design.pattern;
-      document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));
-      const pats=['solid','gradient','geo','lightning','camo','stripes','waves','clean'];
-      const idx=pats.indexOf(design.pattern);
-      if(idx>=0) document.querySelectorAll('.pat-btn')[idx].classList.add('on');
+      pattern=PATTERNS.includes(design.pattern)?design.pattern:'solid';
+      syncPatternButton(pattern);
     }
     res.style.display='block';
     res.innerHTML=`<p><strong>Design generated:</strong> ${design.summary||'Your custom design is ready.'}</p>`;
     drawAll();
   }catch(e){
+    // No API (e.g. local dev) — fall back to the offline interpretation engine
+    const out=applyVibeLocally(vibe);
     res.style.display='block';
-    res.innerHTML=`<p style="color:#ff6b6b;">Couldn't connect to AI — applying a preset based on your vibe instead.</p>`;
-    applyVibeLocally(vibe);
+    res.innerHTML=`<p><strong>Design generated:</strong> ${out.summary}</p>`;
   }
   btn.classList.remove('loading');btn.innerHTML='<span>✦</span> Generate My Design';
 }
 
+// Known team/city colorways (offline). Keys are matched as substrings of the vibe.
+const TEAM_MAP=[
+  {k:['laker'],c1:'#552583',c2:'#FFFFFF',c3:'#FDB927',c4:'#FDB927',pat:'gradient2',name:'LAKERS',s:'Showtime purple and gold — pure Lakers royalty.'},
+  {k:['cowboy'],c1:'#003594',c2:'#FFFFFF',c3:'#869397',c4:'#FFFFFF',pat:'clean',name:'COWBOYS',s:"Classic Cowboys navy and silver — America's team."},
+  {k:['panther'],c1:'#0A0A0A',c2:'#0085CA',c3:'#BFC0BF',c4:'#0085CA',pat:'lightning',name:'PANTHERS',s:'Blacked-out base, electric blue strike and silver trim.'},
+  {k:['heat'],c1:'#0A0A0A',c2:'#98002E',c3:'#F9A01B',c4:'#F9A01B',pat:'flames',name:'HEAT',s:'Miami Heat black, red and gold with rising flames.'},
+  {k:['celtic'],c1:'#007A33',c2:'#FFFFFF',c3:'#BA9653',c4:'#FFFFFF',pat:'clean',name:'CELTICS',s:'Celtics green and gold, banner tradition.'},
+  {k:['bulls'],c1:'#CE1141',c2:'#0A0A0A',c3:'#0A0A0A',c4:'#FFFFFF',pat:'solid',name:'BULLS',s:'Bulls red and black swagger.'},
+  {k:['raider'],c1:'#0A0A0A',c2:'#A5ACAF',c3:'#A5ACAF',c4:'#FFFFFF',pat:'solid',name:'RAIDERS',s:'Raiders silver and black — pure intimidation.'},
+  {k:['steeler'],c1:'#0A0A0A',c2:'#FFB612',c3:'#FFB612',c4:'#FFB612',pat:'stripes',name:'STEELERS',s:'Steel City black and gold.'},
+  {k:['packer'],c1:'#203731',c2:'#FFB612',c3:'#FFB612',c4:'#FFFFFF',pat:'solid',name:'PACKERS',s:'Lambeau green and gold.'},
+  {k:['chief'],c1:'#E31837',c2:'#FFFFFF',c3:'#FFB81C',c4:'#FFFFFF',pat:'solid',name:'CHIEFS',s:'Kingdom red and gold.'},
+  {k:['yankee'],c1:'#0C2340',c2:'#FFFFFF',c3:'#FFFFFF',c4:'#FFFFFF',pat:'stripes',name:'YANKEES',s:'Pinstripe navy classic.'},
+  {k:['dodger'],c1:'#005A9C',c2:'#FFFFFF',c3:'#EF3E42',c4:'#FFFFFF',pat:'clean',name:'DODGERS',s:'Dodger blue, crisp and clean.'},
+  {k:['warrior'],c1:'#1D428A',c2:'#FFFFFF',c3:'#FFC72C',c4:'#FFC72C',pat:'gradient2',name:'WARRIORS',s:'Bay blue and gold.'},
+  {k:['knick'],c1:'#006BB6',c2:'#FFFFFF',c3:'#F58426',c4:'#FFFFFF',pat:'solid',name:'KNICKS',s:'New York blue and orange.'},
+  {k:['spurs'],c1:'#0A0A0A',c2:'#C4CED4',c3:'#C4CED4',c4:'#FFFFFF',pat:'clean',name:'SPURS',s:'Silver and black, all business.'},
+  {k:['eagle'],c1:'#004C54',c2:'#A5ACAF',c3:'#A5ACAF',c4:'#FFFFFF',pat:'solid',name:'EAGLES',s:'Midnight green and silver.'},
+  {k:['49er','niner'],c1:'#AA0000',c2:'#B3995D',c3:'#B3995D',c4:'#FFFFFF',pat:'solid',name:'NINERS',s:'Faithful red and gold.'},
+  {k:['seahawk'],c1:'#002244',c2:'#69BE28',c3:'#69BE28',c4:'#FFFFFF',pat:'geo',name:'SEAHAWKS',s:'Navy with an action-green edge.'},
+  {k:['raven'],c1:'#241773',c2:'#0A0A0A',c3:'#C9A227',c4:'#C9A227',pat:'geo',name:'RAVENS',s:'Purple, black and gold.'},
+  {k:['viking'],c1:'#4F2683',c2:'#FFC62F',c3:'#FFC62F',c4:'#FFC62F',pat:'solid',name:'VIKINGS',s:'Norse purple and gold.'},
+  {k:['dolphin'],c1:'#008E97',c2:'#FFFFFF',c3:'#FC4C02',c4:'#FFFFFF',pat:'waves',name:'DOLPHINS',s:'Aqua and orange with a wave.'},
+  {k:['bear'],c1:'#0B162A',c2:'#C83803',c3:'#C83803',c4:'#FFFFFF',pat:'solid',name:'BEARS',s:'Navy and orange grit.'},
+  {k:['patriot'],c1:'#002244',c2:'#C60C30',c3:'#B0B7BC',c4:'#FFFFFF',pat:'stripes',name:'PATRIOTS',s:'Red, white and navy.'},
+  {k:['suns'],c1:'#1D1160',c2:'#E56020',c3:'#E56020',c4:'#FFFFFF',pat:'gradient2',name:'SUNS',s:'Valley purple and orange.'},
+  {k:['buck'],c1:'#00471B',c2:'#EEE1C6',c3:'#EEE1C6',c4:'#FFFFFF',pat:'solid',name:'BUCKS',s:'Cream City green.'},
+  {k:['hornet'],c1:'#00788C',c2:'#1D1160',c3:'#A1A1A4',c4:'#FFFFFF',pat:'geo',name:'HORNETS',s:'Teal and purple buzz.'}
+];
+
+// Offline interpretation engine — mirrors the AI prompt so basic mappings need no API.
+// Returns {summary,name} and applies colors + pattern to the canvas.
 function applyVibeLocally(vibe){
-  const v=vibe.toLowerCase();
-  let c1='#0A0A0A',c2='#FFFFFF',c3='#C9A84C',c4='#FFFFFF',pat='solid';
-  if(v.includes('gold')||v.includes('elite')){c1='#0A0A0A';c3='#C9A84C';pat='solid';}
-  if(v.includes('purple')||v.includes('royal')){c1='#3A0CA3';c3='#FFD700';pat='geo';}
-  if(v.includes('red')||v.includes('fire')||v.includes('aggressive')){c1='#C0392B';c3='#F39C12';pat='lightning';}
-  if(v.includes('navy')||v.includes('classic')){c1='#1A237E';c2='#FFFFFF';pat='solid';}
-  if(v.includes('white')||v.includes('clean')||v.includes('ice')){c1='#FFFFFF';c2='#0F52FF';c4='#0F52FF';pat='clean';}
-  if(v.includes('green')||v.includes('forest')){c1='#1B5E20';c3='#FFD700';pat='solid';}
-  if(v.includes('stealth')||v.includes('camo')){c1='#263238';c3='#455A64';pat='camo';}
-  document.getElementById('c1').value=c1;document.getElementById('c2').value=c2;
-  document.getElementById('c3').value=c3;document.getElementById('c4').value=c4;
-  pattern=pat;document.querySelectorAll('.pat-btn').forEach(b=>b.classList.remove('on'));
-  const pats=['solid','gradient','geo','lightning','camo','stripes','waves','clean'];
-  const idx=pats.indexOf(pat);if(idx>=0)document.querySelectorAll('.pat-btn')[idx].classList.add('on');
+  const v=' '+vibe.toLowerCase()+' ';
+  const has=(...a)=>a.some(w=>v.includes(w));
+  let r=null, strong=false;
+
+  // 1) THEMES, CULTURE & MATERIALS (most specific — win outright)
+  if(has('4th of july','fourth of july','independence','patriotic','american flag','stars and stripes'))
+    r={c1:'#B22234',c2:'#FFFFFF',c3:'#3C3B6E',c4:'#FFFFFF',pat:'stripes',name:'USA',s:'Stars-and-stripes red, white and blue.'};
+  else if(has('miami vice',' vice'))
+    r={c1:'#FF1E8E',c2:'#14E0C8',c3:'#14E0C8',c4:'#FFFFFF',pat:'gradient2',name:'VICE',s:'Miami Vice hot pink melting into teal.'};
+  else if(has('galaxy','space','cosmic','nebula','universe','interstellar'))
+    r={c1:'#0B0B3B',c2:'#6A0DAD',c3:'#D16BA5',c4:'#FFFFFF',pat:'tiedye',name:'GALAXY',s:'Deep-space navy and purple nebula swirl.'};
+  else if(has('fire and ice','fire & ice','ice and fire'))
+    r={c1:'#E63A0B',c2:'#FFFFFF',c3:'#2D9CDB',c4:'#FFFFFF',pat:'gradient2',name:'FIRE & ICE',s:'Blazing red-orange flowing into icy blue.'};
+  else if(has('sunset','sundown','dusk'))
+    r={c1:'#FF7E00',c2:'#FF2E63',c3:'#6A2C91',c4:'#FFFFFF',pat:'gradient2',name:'SUNSET',s:'Orange-to-purple sunset gradient.'};
+  else if(has('midnight','starry','night sky'))
+    r={c1:'#070716',c2:'#FFFFFF',c3:'#C9A227',c4:'#C9A227',pat:'clean',name:'MIDNIGHT',s:'Deep midnight black with gold trim.'};
+  else if(has('carbon fiber','carbon-fiber','carbon'))
+    r={c1:'#1A1A1A',c2:'#2B2B2B',c3:'#4A4A4A',c4:'#FFFFFF',pat:'carbon',name:'CARBON',s:'Blacked-out carbon-fiber weave.'};
+  else if(has('chrome'))
+    r={c1:'#B8BCC4',c2:'#5A5E66',c3:'#E9EDF2',c4:'#0A0A0A',pat:'chrome',name:'CHROME',s:'Liquid chrome metallic sheen.'};
+  else if(has('metallic','titanium',' steel '))
+    r={c1:'#6E7682',c2:'#C9CDD4',c3:'#C9CDD4',c4:'#0A0A0A',pat:'gradient2',name:'METAL',s:'Brushed metallic two-tone.'};
+  if(r) strong=true;
+
+  // 2) TEAMS & CITIES
+  if(!r){for(const t of TEAM_MAP){if(t.k.some(k=>v.includes(k))){r={c1:t.c1,c2:t.c2,c3:t.c3,c4:t.c4,pat:t.pat,name:t.name,s:t.s};strong=true;break;}}}
+
+  // 3) MOODS / ENERGY
+  if(!r){
+    if(has('beast mode','aggressive','savage','attack','rage','intimidating'))
+      {r={c1:'#0A0A0A',c2:'#1A1A1A',c3:'#E11900',c4:'#E11900',pat:'lightning',name:'BEAST',s:'Blacked-out and aggressive with a red strike.'};strong=true;}
+    else if(has('stealth','tactical','blackout','covert','murdered out'))
+      {r={c1:'#2B2F33',c2:'#3B4148',c3:'#565E66',c4:'#FFFFFF',pat:'camo',name:'STEALTH',s:'Murdered-out tactical greys.'};strong=true;}
+    else if(has('royal','elite','regal','luxury','king'))
+      {r={c1:'#2A1A6A',c2:'#FFFFFF',c3:'#FFD700',c4:'#FFD700',pat:'geo',name:'ROYALTY',s:'Regal navy-purple with gold geometry.'};strong=true;}
+    else if(has('clean','fresh','crisp','minimal'))
+      {r={c1:'#FFFFFF',c2:'#0F52FF',c3:'#0F52FF',c4:'#0F52FF',pat:'clean',name:'FRESH',s:'Clean white with a bright accent.'};strong=true;}
+    else if(has('drip','flashy',' bold '))
+      {r={c1:'#6A0DAD',c2:'#00E0C7',c3:'#00E0C7',c4:'#FFFFFF',pat:'gradient2',name:'DRIP',s:'Bold two-tone drip.'};strong=true;}
+  }
+
+  // 4) PLAIN-ENGLISH COLOR COMBOS ("black and gold", "forest green and orange", ...)
+  if(!r){
+    const COLORS={black:'#0A0A0A',white:'#FFFFFF',red:'#C8102E',crimson:'#9E1B32',scarlet:'#E03A3E',maroon:'#6A0D1A',burgundy:'#6A0D1A',orange:'#FF6A00',gold:'#C9A227',yellow:'#FFD400',green:'#1B7A3D',forest:'#14532D',mint:'#3EB489',lime:'#7CCF00',teal:'#008C8C',turquoise:'#1DE9B6',cyan:'#00BCD4',blue:'#0F52FF',navy:'#0B1E4E',royal:'#1D428A',sky:'#4FC3F7',purple:'#5B2A86',violet:'#7A3FF2',lavender:'#B57EDC',pink:'#FF2E8B',magenta:'#D6249F',silver:'#C0C6CE',grey:'#808890',gray:'#808890',charcoal:'#36393F',brown:'#6B3F26',tan:'#D2B48C',cream:'#F3ECDC'};
+    const hits=[];
+    Object.keys(COLORS).forEach(n=>{const i=v.indexOf(n);if(i>=0)hits.push({i,hex:COLORS[n]});});
+    hits.sort((a,b)=>a.i-b.i);
+    const hex=[];hits.forEach(h=>{if(!hex.includes(h.hex))hex.push(h.hex);});
+    if(hex.length){
+      r={c1:hex[0],c2:hex[1]||'#FFFFFF',c3:hex[2]||hex[1]||adj(hex[0],50),c4:'#FFFFFF',pat:'solid',name:null,
+         s:'Custom '+vibe.toLowerCase().trim()+' colorway.'};
+      if(v.includes('red')&&v.includes('white')&&v.includes('blue')){r.pat='stripes';r.name='USA';r.s='Red, white and blue with flag stripes.';}
+    }
+  }
+
+  // 5) CREATIVE FALLBACK — never refuse
+  if(!r) r={c1:'#0A0A0A',c2:'#FFFFFF',c3:'#0F52FF',c4:'#FFFFFF',pat:'geo',name:null,
+            s:'A bold custom interpretation of "'+vibe.trim()+'".'};
+
+  // Texture keyword override — only when the user literally named a pattern and we
+  // didn't already lock in a strong theme/team/mood match.
+  if(!strong){
+    const PK=[['flame','flames'],['fire','flames'],['chrome','chrome'],['checker','checker'],['carbon','carbon'],
+              ['tie dye','tiedye'],['tiedye','tiedye'],['splatter','splatter'],['splash','splatter'],['paint','splatter'],
+              ['fade','fade'],['camo','camo'],['lightning','lightning'],['bolt','lightning'],['stripe','stripes'],
+              ['wave','waves'],['geometric','geo'],['gradient','gradient2']];
+    for(const [kw,p] of PK){if(v.includes(kw)){r.pat=p;break;}}
+  }
+
+  // readable numbers/text on the primary color
+  if(!r.c4) r.c4=lum(r.c1)>.55?'#111111':'#FFFFFF';
+
+  // apply
+  document.getElementById('c1').value=r.c1;
+  document.getElementById('c2').value=r.c2;
+  document.getElementById('c3').value=r.c3;
+  document.getElementById('c4').value=r.c4;
+  if(r.name) document.getElementById('tName').value=r.name;
+  pattern=PATTERNS.includes(r.pat)?r.pat:'solid';
+  syncPatternButton(pattern);
   drawAll();
+  return {summary:r.s,name:r.name};
 }
 
 // ── COLOR EXTRACTOR ──
